@@ -1,0 +1,14 @@
+/* All colours, fonts and spacing live here, so a new theme is a change to this file only. */
+:root{
+  color-scheme:light dark;
+  --primary:light-dark(#1F6B68,#2B7F7A); --primary-deep:light-dark(#154E4C,#0F3D3C); --mid:#3F8A85;
+  --accent-ink:light-dark(#1F6B68,#8FD0C8);
+  --bg:light-dark(#F6FAF9,#0E2224); --card:light-dark(#FFFFFF,#173134); --ink:light-dark(#17383A,#E8F2F0); --muted:light-dark(#4F6668,#A5BDBC);
+  --calm:light-dark(#DCECE9,#1D3F40); --sand:light-dark(#F3E8D2,#3A3322); --gold:light-dark(#7A5716,#E3C98C); --gold-line:#D3BE8E;
+  --line:light-dark(#DBE7E5,#28474A); --track:light-dark(#CFDFDC,#2B4B4D);
+  --ui:-apple-system,system-ui,Roboto,'Noto Sans Arabic',sans-serif; --hadith:var(--ui); --quran:'Amiri Quran',serif;
+  --lh:1.7; --gut:20px; --r:18px; --r-lg:24px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root:lang(ur){--lh:1.9}
