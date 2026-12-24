@@ -5,9 +5,15 @@ const good=v=>(/natural|premium|enhanced|siri|google/i.test(v.name)?2:0)+(/^(ar.
 const voicesFor=l=>(synth?.getVoices()||[]).filter(v=>v.lang.slice(0,2).toLowerCase()===l&&!failed.has(v.voiceURI)).sort((a,b)=>good(b)-good(a));
 export const canRead=parts=>!!parts.length&&parts.every(p=>voicesFor(p.lang).length);
 export const onVoices=f=>{if(synth)synth.onvoiceschanged=f};
-// Some voices fall silent after about fifteen seconds, so the text goes out in sentences.
-const HONOUR={ar:' صلى الله عليه وسلم ',en:' peace be upon him '};
-const pieces=({lang,text})=>text.replace(/ﷺ/g,HONOUR[lang]||' ').replace(/[\[\]()«»“”"*]/g,' ').split(/(?<=[.!?؟۔।:؛])\s+|\n+/).flatMap(s=>s.length<=200?[s]:s.match(/.{1,180}(?:\s|$)|.{1,180}/g)).map(s=>s.trim()).filter(s=>/[\p{L}\p{N}]/u.test(s)).map(text=>({lang,text}));
+// Some voices fall silent after about fifteen seconds, so a long text goes out in parts of whole sentences.
+const HONOUR={ar:' صلى الله عليه وسلم ',en:' peace be upon him '},MAX=180;
+const pieces=({lang,text})=>{
+  const out=[];
+  for(const s of text.replace(/ﷺ/g,HONOUR[lang]||' ').replace(/[\[\]()«»“”"*]/g,' ').replace(/\s+/g,' ').split(/(?<=[.!?؟۔।])\s/).flatMap(s=>s.length<=MAX?[s]:s.match(/.{1,180}(?:\s|$)|.{1,180}/g))){
+    if(out.length&&(out.at(-1)+s).length<MAX)out[out.length-1]+=' '+s;else out.push(s);
+  }
+  return out.filter(s=>/[\p{L}\p{N}]/u.test(s)).map(text=>({lang,text:text.trim()}));
+};
 let run=0,keep;
 export function hush(){run++;synth?.cancel()}
 // done(false) means that no voice on this device could read the text.
