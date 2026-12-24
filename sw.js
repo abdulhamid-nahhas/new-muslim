@@ -7,5 +7,6 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   // Recordings go straight to the browser: it asks for them in parts, which a cache cannot store.
   if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('/audio/'))return;
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())));
+  // no-cache asks the server each time, so an update is not hidden for minutes by the browser's own copy.
+  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())));
 });
