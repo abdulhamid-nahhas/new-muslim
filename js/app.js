@@ -8,7 +8,7 @@ import{esc,$,bar}from'./dom.js';
 
 const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','Buradan başla','Commencez ici'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','İslam’ın şartları','Piliers de l’islam'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','İmanın şartları','Piliers de la foi'],[4,'heart','الإحسان','Ihsan','احسان','İhsan','L’ihsan'],[5,'drop','الطهارة','Purification','طہارت','Temizlik','Purification'],[6,'today','الصلاة','Prayer','نماز','Namaz','Prière'],[7,'letter','الحروف العربية','Arabic letters','عربی حروف','Arap harfleri','Lettres arabes'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','Sureler','Sourates'],[9,'sun','الأذكار','Adhkar','اذکار','Zikirler','Invocations'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','Sahih hadisler','Hadiths authentiques'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','Yeni hayatın','Votre nouvelle vie']].map(([id,ic,ar,en,ur,tr,fr])=>({id,ic,title:{ar,en,ur,tr,fr}}));
 // The shortest way to the first prayer. Lessons not in the content yet are skipped.
-const FIRST=['1.2','1.3','5.3','6.1','6.2','8.1','6.6','6.9','5.5','5.7','5.8','2.1','1.4'];
+const FIRST=['1.4','1.2','1.3','2.1','5.5','5.7','5.8','5.3','6.1','6.2','8.1','6.6','6.9'];
 let DATA,byId={},timer;
 const app=$('#app');
 const forMe=x=>!x.audience||x.audience==='all'||x.audience===S.sex;
