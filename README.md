@@ -13,6 +13,6 @@ The site is plain HTML, CSS and JavaScript with no build step. To run it locally
 - Font: Amiri Quran, SIL Open Font License (`fonts/amiri-quran-OFL.txt`).
 - Prayer times: [adhan-js](https://github.com/batoulapps/adhan-js), MIT.
 
-Interface languages: Arabic, English, Urdu, Turkish, Bengali and Russian. Lesson explanations are in Arabic and English for now.
+Languages: Arabic, English, Urdu and Bengali. Verses and most hadiths use the translations published by QuranEnc.com and HadeethEnc.com. The Urdu and Bengali lesson explanations, adhkar and some hadiths are this site's own translation and have not been reviewed yet.
 
 `data/content.json` is generated; do not edit it by hand.

@@ -1,5 +1,5 @@
 import{S,load,save}from'./store.js';
-import{t,c,n,setLang,getLang,LANGS,locale,isFallback}from'./i18n.js';
+import{t,c,n,setLang,getLang,LANGS,locale}from'./i18n.js';
 import{PRAYERS,CITIES,METHODS,place,dayIn,timesOn,next,qibla}from'./prayer.js';
 import{icon,badge,pattern,lessonArt,mosque,star}from'./art.js';
 import{stopSound,lessonPages,setGlossary,setTitles,setLetters,showTerm}from'./lesson.js';
@@ -7,7 +7,7 @@ import{reschedule,available}from'./notify.js';
 import{read,hush,canRead,onVoices}from'./speak.js';
 import{esc,$,bar}from'./dom.js';
 
-const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','Buradan başla','এখান থেকে শুরু করুন','Начните здесь'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','İslam’ın şartları','ইসলামের স্তম্ভ','Столпы ислама'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','İmanın şartları','ঈমানের স্তম্ভ','Столпы веры'],[4,'heart','الإحسان','Ihsan','احسان','İhsan','ইহসান','Ихсан'],[5,'drop','الطهارة','Purification','طہارت','Temizlik','পবিত্রতা','Очищение'],[6,'today','الصلاة','Prayer','نماز','Namaz','নামাজ','Намаз'],[7,'letter','الحروف العربية','Arabic letters','عربی حروف','Arap harfleri','আরবি হরফ','Арабские буквы'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','Sureler','কুরআনের সূরা','Суры Корана'],[9,'sun','الأذكار','Adhkar','اذکار','Zikirler','যিকির','Зикры'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','Sahih hadisler','সহীহ হাদীস','Достоверные хадисы'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','Yeni hayatın','আপনার নতুন জীবন','Ваша новая жизнь']].map(([id,ic,ar,en,ur,tr,bn,ru])=>({id,ic,title:{ar,en,ur,tr,bn,ru}}));
+const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','এখান থেকে শুরু করুন'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','ইসলামের রুকনসমূহ'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','ঈমানের রুকনসমূহ'],[4,'heart','الإحسان','Ihsan','احسان','ইহসান'],[5,'drop','الطهارة','Purification','طہارت','পবিত্রতা'],[6,'today','الصلاة','Prayer','نماز','নামাজ'],[7,'letter','الحروف العربية','Arabic letters','عربی حروف','আরবি হরফ'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','কুরআনের সূরা'],[9,'sun','الأذكار','Adhkar','اذکار','যিকির'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','সহীহ হাদীস'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','আপনার নতুন জীবন']].map(([id,ic,ar,en,ur,bn])=>({id,ic,title:{ar,en,ur,bn}}));
 // The shortest way to the first prayer. Lessons not in the content yet are skipped.
 const FIRST=['1.4','1.2','1.3','2.1','5.5','5.7','5.8','5.3','6.1','6.2','8.1','6.6','6.9'];
 let DATA,byId={},timer;
@@ -58,8 +58,9 @@ function today(){
   tick();timer=setInterval(tick,15e3);
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;save({action:a?.i===i?null:{day:k,i}});const y=scrollY;today();scrollTo(0,y)});
 }
-const span=(h,m)=>{const v=`${h?n(h)+' '+t('hr')+' '+n(m)+' '+t('mn'):n(m)+' '+t('mn')}`,l=getLang();return ['ur','tr','bn'].includes(l)?`${v} ${t('in_')}`:`${t('in_')} ${v}`};
-export const refOf=e=>e.kind==='quran'&&!e.surah_name?(getLang()==='ar'||getLang()==='ur'?e.ref:e.ref_en||e.ref):e.kind!=='quran'&&e.kind!=='hadith'?(getLang()==='ar'||getLang()==='ur'?e.ref:e.ref_en||e.ref):e.kind==='hadith'?(getLang()==='ar'||getLang()==='ur'?e.ref.replace(/\d+/g,d=>n(+d)):e.ref_en||(e.collection&&e.number?`${e.collection} ${e.number}`:e.ref)):`${getLang()==='ar'||getLang()==='ur'?e.surah_name?.ar||e.ref:e.surah_name?.en||e.ref} ${n(e.surah)}:${String(e.ayah).replace(/\d+/g,d=>n(+d))}`;
+const span=(h,m)=>{const v=`${h?n(h)+' '+t('hr')+' '+n(m)+' '+t('mn'):n(m)+' '+t('mn')}`,l=getLang();return ['ur','bn'].includes(l)?`${v} ${t('in_')}`:`${t('in_')} ${v}`};
+const digits=x=>String(x).replace(/\d+/g,d=>n(+d));
+export const refOf=e=>e.kind==='quran'?`${c(e.surah_name)} ${n(e.surah)}:${digits(e.ayah)}`:digits(getLang()==='ar'?e.ref:c(e.ref_tr)||e.ref);
 
 function learn(){
   shell('learn',`<header class="top">${pattern()}<h1>${t('yourLessons')}</h1><p>${t('learnSub')}</p></header><main class="secs">${INDEX.map((s,i)=>{const L=lessonsOf(s.id),d=L.filter(l=>S.done.includes(l.id)).length;
@@ -82,14 +83,14 @@ function prayer(){
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const o=['sound','silent','off'],k=b.dataset.k,v=o[(o.indexOf(S.alerts[k])+1)%3];save({alerts:{...S.alerts,[k]:v}});b.innerHTML=icon(ALERT[v],22);b.setAttribute('aria-label',`${t('alert')} ${t(k)}: ${t('a_'+v)}`);$('#al').textContent=`${t(k)}: ${t('a_'+v)}`;reschedule(true)});
   bindToggles();
 }
-const methodName=m=>METHODS[m][getLang()==='ar'||getLang()==='ur'?0:1];
+const methodName=m=>c(METHODS[m]);
 const toggle=(k,a,b)=>`<label class="tog"><span class="grow"><b>${a}</b><small>${b}</small></span><input type="checkbox" id="t-${k}" data-t="${k}"${S[k]?' checked':''}><i></i></label>`;
 const bindToggles=()=>app.querySelectorAll('[data-t]').forEach(i=>i.onchange=()=>{save({[i.dataset.t]:i.checked});reschedule();if(i.dataset.t==='pause')route()});
 
 function city(){
   app.className='';app.innerHTML=`${bar(t('city'),'','#prayer')}<main><button class="cta soft" id="loc">${icon('pin')}${t('locate')}</button><p class="hint" id="msg" role="status"></p><input id="q" type="search" autocomplete="off" placeholder="${t('searchCity')}" aria-label="${t('searchCity')}"><div class="list" id="cl"></div></main>`;
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-  const draw=()=>{const q=fold($('#q').value.trim()),r=CITIES.filter(x=>fold(x.name.ar+' '+x.name.en).includes(q));$('#cl').innerHTML=r.map(x=>`<button class="row" data-c="${x.id}"><span class="tick${S.city===x.id?' on':''}">${S.city===x.id?icon('check',20):''}</span><span class="grow">${esc(c(x.name))}</span></button>`).join('')||`<p class="note">${t('noCity')}</p>`;app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{save({city:b.dataset.c});reschedule();go('#prayer')})};
+  const draw=()=>{const q=fold($('#q').value.trim()),r=CITIES.filter(x=>fold(Object.values(x.name).join(' ')).includes(q));$('#cl').innerHTML=r.map(x=>`<button class="row" data-c="${x.id}"><span class="tick${S.city===x.id?' on':''}">${S.city===x.id?icon('check',20):''}</span><span class="grow">${esc(c(x.name))}</span></button>`).join('')||`<p class="note">${t('noCity')}</p>`;app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{save({city:b.dataset.c});reschedule();go('#prayer')})};
   $('#q').oninput=draw;draw();
   $('#loc').onclick=()=>{const bad=()=>{const m=$('#msg');if(m)m.textContent=t('locFail')};if(!navigator.geolocation)return bad();
     navigator.geolocation.getCurrentPosition(p=>{save({city:'loc',loc:{lat:p.coords.latitude,lon:p.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}});reschedule();go('#prayer')},bad,{timeout:12e3,maximumAge:6e5})};
@@ -142,7 +143,7 @@ function lesson(l){
   const seq=lessonsOf(+l.id.split('.')[0]),after=seq[seq.indexOf(l)+1],pages=lessonPages(l,forMe);let i=0;
   const home=l.id.startsWith('6.')?'#prayer':l.id.startsWith('9.')?'#adhkar':'#learn';
   const draw=()=>{hush();stop();stop=()=>{};const end=i===pages.length,p=pages[i];app.className='lesson';
-    app.innerHTML=`${bar(esc(c(l.title)),end?'':p.sub||'',home)}<div class="prog" aria-hidden="true">${pages.map((_,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</div>${i===0&&isFallback(l.title)?`<p class="hint pad">${t('enOnly')}</p>`:''}
+    app.innerHTML=`${bar(esc(c(l.title)),end?'':p.sub||'',home)}<div class="prog" aria-hidden="true">${pages.map((_,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</div>
     <main class="page">${end?`<div class="fin">${badge('✓',1)}<h2>${t('finished')}</h2><p class="muted">${t('finishedSub')}</p></div>`:p.html}</main>
     <footer class="foot">${i?`<button class="cta soft" id="pv">${end?t('again'):t('prev')}</button>`:''}<button class="cta" id="nx">${end?(after?t('nextLesson'):t('toLessons')):i===pages.length-1?t('done'):t('next')}</button></footer>`;
     scrollTo(0,0);if(!end&&p.mount)stop=p.mount(app)||stop;
