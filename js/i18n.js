@@ -10,7 +10,7 @@ man:['رجل','Man','مرد','Erkek','Homme'],woman:['امرأة','Woman','عو�
 start:['ابدأ','Start','شروع کریں','Başla','Commencer'],next:['التالي','Next','آگے','İleri','Suivant'],back:['رجوع','Back','واپس','Geri','Retour'],
 prev:['السابق','Previous','پچھلا','Önceki','Précédent'],done:['تم','Done','مکمل','Tamam','Terminé'],close:['إغلاق','Close','بند کریں','Kapat','Fermer'],
 today:['اليوم','Today','آج','Bugün','Aujourd’hui'],learn:['تعلّم','Learn','سیکھیں','Öğren','Apprendre'],prayer:['الصلاة','Prayer','نماز','Namaz','Prière'],adhkar:['الأذكار','Adhkar','اذکار','Zikirler','Invocations'],settings:['الإعدادات','Settings','ترتیبات','Ayarlar','Réglages'],
-greet:['السلام عليكم','Peace be upon you','السلام علیکم','Selamün aleyküm','Que la paix soit sur vous'],
+greet:['السلام عليكم ورحمة الله وبركاته','Peace, mercy and blessings of Allah be upon you','السلام علیکم ورحمۃ اللہ وبرکاتہ','Selamün aleyküm ve rahmetullahi ve berekâtüh','Paix, miséricorde et bénédictions d’Allah sur vous'],
 nextPrayer:['الصلاة القادمة','Next prayer','اگلی نماز','Sıradaki namaz','Prochaine prière'],in_:['بعد','in','میں','sonra','dans'],
 nextStep:['خطوتك التالية','Your next step','آپ کا اگلا قدم','Sıradaki adımın','Votre prochaine étape'],
 allRead:['أكملت الدروس المتاحة. يمكنك الرجوع إلى أي درس متى شئت.','You have finished the lessons available. Return to any of them whenever you like.','آپ نے دستیاب اسباق مکمل کر لیے۔ جب چاہیں کسی سبق پر واپس آئیں۔','Mevcut dersleri tamamladın. İstediğin zaman geri dönebilirsin.','Vous avez terminé les leçons disponibles. Revenez-y quand vous voulez.'],
