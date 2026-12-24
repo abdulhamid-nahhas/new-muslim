@@ -18,8 +18,9 @@ export function ev(e){
 }
 const evs=l=>l?.length?`<section class="evs"><h3>${t('evidence')}</h3>${l.map(ev).join('')}</section>`:'';
 let player;
-const snd=(f,cls='listen')=>f?`<button class="${cls}" data-play="${esc(f)}">${icon('sound',22)}${t('play')}</button>`:'';
-const bindPlay=r=>{r.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{player?.pause();player=new Audio(b.dataset.play);player.play().catch(()=>{})});return()=>player?.pause()};
+const snd=(f,cls='listen')=>f?`<button class="${cls}" data-play="${esc(f)}">${icon('sound',22)}<span>${t('play')}</span></button>`:'';
+// Each button takes turns: normal speed, then slow, then normal again.
+const bindPlay=r=>{r.querySelectorAll('[data-play]').forEach(b=>{let slow=false;const label=b.querySelector('span');b.onclick=()=>{player?.pause();const me=player=new Audio(b.dataset.play),reset=()=>{if(player===me||!b.isConnected)label.textContent=t('play')};player.defaultPlaybackRate=player.playbackRate=slow?.55:1;label.textContent=t(slow?'playSlow':'play');player.onended=player.onpause=reset;slow=!slow;player.play().catch(reset)}});return()=>player?.pause()};
 const reciteBox=r=>!r.ar?'':`<div class="say"><small>${t('say')}</small><p class="hd" lang="ar" dir="rtl">${esc(r.ar)}</p>${latin()&&r.translit?`<p class="tl" dir="ltr">${esc(r.translit)}</p>`:''}${arUi()?'':`<div class="muted">${mean(r.meaning)}</div>`}${snd(r.audio?.file)}</div>`;
 const sceneOf=i=>i.animation?.available!==false&&typeof RIG!=='undefined'&&RIG.scenes.includes(i.animation?.scene)?i.animation.scene:null;
 const links=i=>(i.links||[]).filter(x=>/^\d+\.\d+$/.test(x)&&titles[x]&&(!titles[x].who||titles[x].who===S.sex)).map(x=>`<a class="pill" href="#lesson-${x.replace('.','-')}">${icon('learn',20)}${esc(c(titles[x]))}</a>`).join('');
