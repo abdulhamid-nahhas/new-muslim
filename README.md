@@ -16,3 +16,5 @@ The site is plain HTML, CSS and JavaScript with no build step. To run it locally
 Languages: Arabic, English, Urdu and Bengali. Verses and most hadiths use the translations published by QuranEnc.com and HadeethEnc.com. The Urdu and Bengali lesson explanations, adhkar and some hadiths are this site's own translation and have not been reviewed yet.
 
 `data/content.json` is generated; do not edit it by hand.
+
+Letter sounds: made with elevenlabs.io (free plan), for non-commercial use only.
