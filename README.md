@@ -13,4 +13,6 @@ The site is plain HTML, CSS and JavaScript with no build step. To run it locally
 - Font: Amiri Quran, SIL Open Font License (`fonts/amiri-quran-OFL.txt`).
 - Prayer times: [adhan-js](https://github.com/batoulapps/adhan-js), MIT.
 
+Interface languages: Arabic, English, Urdu, Turkish, Bengali and Russian. Lesson explanations are in Arabic and English for now.
+
 `data/content.json` is generated; do not edit it by hand.

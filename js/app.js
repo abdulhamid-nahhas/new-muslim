@@ -6,7 +6,7 @@ import{lessonPages,setGlossary,setTitles,setLetters,showTerm}from'./lesson.js';
 import{reschedule,available}from'./notify.js';
 import{esc,$,bar}from'./dom.js';
 
-const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','Buradan başla','Commencez ici'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','İslam’ın şartları','Piliers de l’islam'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','İmanın şartları','Piliers de la foi'],[4,'heart','الإحسان','Ihsan','احسان','İhsan','L’ihsan'],[5,'drop','الطهارة','Purification','طہارت','Temizlik','Purification'],[6,'today','الصلاة','Prayer','نماز','Namaz','Prière'],[7,'letter','الحروف العربية','Arabic letters','عربی حروف','Arap harfleri','Lettres arabes'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','Sureler','Sourates'],[9,'sun','الأذكار','Adhkar','اذکار','Zikirler','Invocations'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','Sahih hadisler','Hadiths authentiques'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','Yeni hayatın','Votre nouvelle vie']].map(([id,ic,ar,en,ur,tr,fr])=>({id,ic,title:{ar,en,ur,tr,fr}}));
+const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','Buradan başla','এখান থেকে শুরু করুন','Начните здесь'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','İslam’ın şartları','ইসলামের স্তম্ভ','Столпы ислама'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','İmanın şartları','ঈমানের স্তম্ভ','Столпы веры'],[4,'heart','الإحسان','Ihsan','احسان','İhsan','ইহসান','Ихсан'],[5,'drop','الطهارة','Purification','طہارت','Temizlik','পবিত্রতা','Очищение'],[6,'today','الصلاة','Prayer','نماز','Namaz','নামাজ','Намаз'],[7,'letter','الحروف العربية','Arabic letters','عربی حروف','Arap harfleri','আরবি হরফ','Арабские буквы'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','Sureler','কুরআনের সূরা','Суры Корана'],[9,'sun','الأذكار','Adhkar','اذکار','Zikirler','যিকির','Зикры'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','Sahih hadisler','সহীহ হাদীস','Достоверные хадисы'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','Yeni hayatın','আপনার নতুন জীবন','Ваша новая жизнь']].map(([id,ic,ar,en,ur,tr,bn,ru])=>({id,ic,title:{ar,en,ur,tr,bn,ru}}));
 // The shortest way to the first prayer. Lessons not in the content yet are skipped.
 const FIRST=['1.4','1.2','1.3','2.1','5.5','5.7','5.8','5.3','6.1','6.2','8.1','6.6','6.9'];
 let DATA,byId={},timer;
@@ -44,7 +44,9 @@ function today(){
   const l=nextLesson(),tz=place(S).tz,day=dayIn(tz),k=Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/864e5);
   const H=lessonsOf(10).filter(x=>x.items[0].evidence[0].text_ar.length<190),h=H.length&&H[k%H.length],e=h&&h.items[0].evidence[0];
   const acts=mine().flatMap(x=>(x.activities||[]).filter(a=>a.type==='daily_action').flatMap(a=>a.data.actions)),three=acts.length?[0,1,2].map(i=>(k*3+i)%acts.length):[],a=S.action?.day===k?S.action:null;
-  const P=path(),greg=new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date()),hij=new Intl.DateTimeFormat(locale()+(locale().includes('-u-')?'-ca-islamic-umalqura':'-u-ca-islamic-umalqura'),{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(new Date());
+  // Only Arabic and Urdu have a natural short name for the Hijri era; elsewhere the month name says enough.
+  const ownScript=['ar','ur'].includes(getLang());
+  const P=path(),greg=new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date()),hij=new Intl.DateTimeFormat(locale()+(locale().includes('-u-')?'-ca-islamic-umalqura':'-u-ca-islamic-umalqura'),{day:'numeric',month:'long',year:'numeric',timeZone:tz}).formatToParts(new Date()).filter((x,i,a)=>ownScript||x.type!=='era'&&!(x.type==='literal'&&(!i||a[i+1]?.type==='era'||a[i-1].type==='era'))).map(x=>x.value).join('').trim();
   shell('today',`<header class="hero ${partOfDay()}">${mosque(partOfDay(),1)}<div class="hero-t"><div><h1>${t('greet')}</h1><p><bdi>${greg}</bdi> · <bdi>${hij}</bdi></p></div><a class="round" href="#prefs" aria-label="${t('settings')}">${icon('gear')}</a></div></header>
   <main class="lift"><a class="next" href="#prayer"><span><small>${t('nextPrayer')} · ${esc(cityName())}</small><b id="np"></b></span><span class="end"><b id="nt"></b><small id="nc"></small></span></a>
   ${l?`<section><h2>${t('nextStep')}</h2><a class="step" href="${href(l)}">${lessonArt(l)}<span class="step-t"><b>${esc(c(l.title))}</b><span class="muted">${esc(c(l.summary))}</span></span></a></section>`:`<p class="note">${t('allRead')}</p>`}
@@ -55,7 +57,7 @@ function today(){
   tick();timer=setInterval(tick,15e3);
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;save({action:a?.i===i?null:{day:k,i}});const y=scrollY;today();scrollTo(0,y)});
 }
-const span=(h,m)=>{const v=`${h?n(h)+' '+t('hr')+' '+n(m)+' '+t('mn'):n(m)+' '+t('mn')}`,l=getLang();return l==='ur'||l==='tr'?`${v} ${t('in_')}`:`${t('in_')} ${v}`};
+const span=(h,m)=>{const v=`${h?n(h)+' '+t('hr')+' '+n(m)+' '+t('mn'):n(m)+' '+t('mn')}`,l=getLang();return ['ur','tr','bn'].includes(l)?`${v} ${t('in_')}`:`${t('in_')} ${v}`};
 export const refOf=e=>e.kind==='quran'&&!e.surah_name?(getLang()==='ar'||getLang()==='ur'?e.ref:e.ref_en||e.ref):e.kind!=='quran'&&e.kind!=='hadith'?(getLang()==='ar'||getLang()==='ur'?e.ref:e.ref_en||e.ref):e.kind==='hadith'?(getLang()==='ar'||getLang()==='ur'?e.ref.replace(/\d+/g,d=>n(+d)):e.ref_en||(e.collection&&e.number?`${e.collection} ${e.number}`:e.ref)):`${getLang()==='ar'||getLang()==='ur'?e.surah_name?.ar||e.ref:e.surah_name?.en||e.ref} ${n(e.surah)}:${String(e.ayah).replace(/\d+/g,d=>n(+d))}`;
 
 function learn(){
@@ -144,7 +146,10 @@ function route(){
   scrollTo(0,0);
   if(l&&forMe(l))lesson(l);else({today,learn,prayer,city,qibla:qiblaView,adhkar,prefs:settings,settings}[h]||today)();
 }
-await load();setLang(S.lang||(navigator.language||'ar').slice(0,2));size();
+await load();
+// A language that is no longer offered opens in English.
+if(S.lang&&!LANGS[S.lang])save({lang:'en'});
+setLang(S.lang||(navigator.language||'ar').slice(0,2));size();
 DATA=await(await fetch('data/content.json')).json();
 DATA.sections.forEach(s=>s.lessons.forEach(l=>byId[l.id]=l));
 setGlossary(DATA.glossary);setTitles(Object.fromEntries(Object.values(byId).map(l=>[l.id,{...l.title,who:l.audience==="all"?"":l.audience}])));setLetters(DATA.sections.find(s=>s.section===7)?.lessons.flatMap(l=>l.items)||[]);
