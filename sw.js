@@ -1,6 +1,6 @@
 // The network comes first, so an update shows at once; the saved copy is for when there is no connection.
 const CACHE='new-muslim-1';
-const CORE=['./','css/fonts.css','css/tokens.css','css/app.css','data/content.json','fonts/amiri-quran-arabic-400-normal.woff2','lib/adhan.umd.min.js','lib/rig.js',...['app','art','dom','i18n','lesson','notify','prayer','store'].map(x=>`js/${x}.js`)];
+const CORE=['./','css/fonts.css','css/tokens.css','css/app.css','data/content.json','fonts/amiri-quran-arabic-400-normal.woff2','lib/adhan.umd.min.js','lib/rig.js',...['app','art','dom','i18n','lesson','notify','prayer','speak','store'].map(x=>`js/${x}.js`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

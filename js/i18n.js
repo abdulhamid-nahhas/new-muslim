@@ -53,6 +53,7 @@ enOnly:['','','یہ سبق ابھی انگریزی میں ہے','Bu ders şimdil
 notes:['حواشي الترجمة','Translation notes','ترجمے کے حواشی','Meal notları','অনুবাদের টীকা','Примечания к переводу'],hadithMeaning:['معنى الحديث كاملًا','Meaning of the full hadith','پوری حدیث کا ترجمہ','Hadisin tamamının anlamı','পূর্ণ হাদীসের অর্থ','Смысл хадиса полностью'],example:['مثال من القرآن','Example from the Quran','قرآن سے مثال','Kur’an’dan örnek','কুরআন থেকে উদাহরণ','Пример из Корана'],whatNext:['ماذا يأتي بعد هذا؟','What comes next?','اس کے بعد کیا ہے؟','Sırada ne var?','এরপর কী?','Что дальше?'],listenPick:['اسمع واختر الحرف','Listen and pick the letter','سنیں اور حرف منتخب کریں','Dinle ve harfi seç','শুনুন ও হরফটি বেছে নিন','Послушайте и выберите букву'],muezzin:['صوت الأذان','Adhan voice','اذان کی آواز','Ezan sesi','আযানের কণ্ঠ','Голос азана'],fajrAdhan:['أذان الفجر','Fajr adhan','فجر کی اذان','Sabah ezanı','ফজরের আযান','Азан Фаджра'],stopP:['إيقاف','Stop','روکیں','Durdur','থামান','Стоп'],credits:['المصادر والحقوق','Sources and credits','ماخذ اور حقوق','Kaynaklar ve haklar','উৎস ও স্বত্ব','Источники и права'],
 repeat:['تكرار','Repeat','دہرائیں','Tekrarla','পুনরাবৃত্তি','Повторять'],
 f_isolated:['منفصل','On its own','الگ','Tek başına','একক','Отдельно'],f_initial:['أول الكلمة','Start of word','لفظ کے شروع میں','Kelime başında','শব্দের শুরুতে','В начале слова'],f_medial:['وسط الكلمة','Middle of word','لفظ کے بیچ میں','Kelime ortasında','শব্দের মাঝে','В середине слова'],f_final:['آخر الكلمة','End of word','لفظ کے آخر میں','Kelime sonunda','শব্দের শেষে','В конце слова'],
+readIt:['استمع إلى الشرح','Listen to the explanation','وضاحت سنیں','Açıklamayı dinle','ব্যাখ্যা শুনুন','Слушать объяснение'],
 playSlow:['استماع بطيء','Slow','آہستہ','Yavaş','ধীরে','Медленно'],play:['استمع','Listen','سنیں','Dinle','শুনুন','Слушать'],hide:['إخفاء النص','Hide text','متن چھپائیں','Metni gizle','লেখা লুকান','Скрыть текст'],show:['إظهار النص','Show text','متن دکھائیں','Metni göster','লেখা দেখান','Показать текст'],say:['ما يقال','What to say','کیا کہا جائے','Söylenecek','যা বলতে হয়','Что говорить'],count:['عدّ مرة','Count one','ایک بار گنیں','Bir say','একবার গুনুন','Отсчитать'],resetC:['إعادة العد','Reset count','گنتی دوبارہ','Sayacı sıfırla','আবার শুরু থেকে গুনুন','Сбросить счёт'],
 };
 let lang='ar';
@@ -61,6 +62,8 @@ export const getLang=()=>lang;
 export const t=k=>{const v=T[k];if(!v)throw new Error('missing text '+k);return v[ORDER.indexOf(lang)]||v[1]};
 // Content in the chosen language, falling back to English.
 export const c=o=>typeof o==='string'?o:(o&&(o[lang]||o.en||o.ar))||'';
+// The language c() really shows, so that a voice of the same language reads it.
+export const shown=o=>o?.[lang]?lang:o?.en?'en':'ar';
 export const isFallback=o=>!!o&&!o[lang]&&lang!=='ar'&&lang!=='en';
 export const locale=()=>({ar:'ar-u-nu-arab',en:'en',ur:'ur-u-nu-arabext',tr:'tr',bn:'bn',ru:'ru'})[lang];
 export const n=(x,o)=>new Intl.NumberFormat(locale(),{useGrouping:false,...o}).format(x);

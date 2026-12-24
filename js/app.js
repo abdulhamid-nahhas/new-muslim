@@ -2,8 +2,9 @@ import{S,load,save}from'./store.js';
 import{t,c,n,setLang,getLang,LANGS,locale,isFallback}from'./i18n.js';
 import{PRAYERS,CITIES,METHODS,place,dayIn,timesOn,next,qibla}from'./prayer.js';
 import{icon,badge,pattern,lessonArt,mosque,star}from'./art.js';
-import{lessonPages,setGlossary,setTitles,setLetters,showTerm}from'./lesson.js';
+import{stopSound,lessonPages,setGlossary,setTitles,setLetters,showTerm}from'./lesson.js';
 import{reschedule,available}from'./notify.js';
+import{read,hush,canRead,onVoices}from'./speak.js';
 import{esc,$,bar}from'./dom.js';
 
 const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','Buradan başla','এখান থেকে শুরু করুন','Начните здесь'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','İslam’ın şartları','ইসলামের স্তম্ভ','Столпы ислама'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','İmanın şartları','ঈমানের স্তম্ভ','Столпы веры'],[4,'heart','الإحسان','Ihsan','احسان','İhsan','ইহসান','Ихсан'],[5,'drop','الطهارة','Purification','طہارت','Temizlik','পবিত্রতা','Очищение'],[6,'today','الصلاة','Prayer','نماز','Namaz','নামাজ','Намаз'],[7,'letter','الحروف العربية','Arabic letters','عربی حروف','Arap harfleri','আরবি হরফ','Арабские буквы'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','Sureler','কুরআনের সূরা','Суры Корана'],[9,'sun','الأذكار','Adhkar','اذکار','Zikirler','যিকির','Зикры'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','Sahih hadisler','সহীহ হাদীস','Достоверные хадисы'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','Yeni hayatın','আপনার নতুন জীবন','Ваша новая жизнь']].map(([id,ic,ar,en,ur,tr,bn,ru])=>({id,ic,title:{ar,en,ur,tr,bn,ru}}));
@@ -125,14 +126,27 @@ function settings(){
 const size=()=>document.documentElement.style.setProperty('--z',S.size);
 
 let stop=()=>{};
+// The button appears only when the device has a voice for every language on the page.
+function reader(parts){
+  const show=()=>{
+    if($('#rd')||!canRead(parts))return;
+    const face=on=>`${icon(on?'stop':'sound',20)}<span>${t(on?'stopP':'readIt')}</span>`;
+    $('main').insertAdjacentHTML('afterbegin',`<button class="pill read" id="rd" aria-pressed="false">${face(false)}</button>`);
+    const b=$('#rd');let on=false;const set=v=>{on=v;b.setAttribute('aria-pressed',v);b.innerHTML=face(v)};
+    b.onclick=()=>{if(on){hush();set(false);return}stopSound();set(true);read(parts,ok=>{set(false);if(!ok&&!canRead(parts))b.remove()})};
+    app.querySelectorAll('[data-play],#sp').forEach(x=>x.addEventListener('click',()=>{if(on){hush();set(false)}}));
+  };
+  show();onVoices(show);
+}
 function lesson(l){
   const seq=lessonsOf(+l.id.split('.')[0]),after=seq[seq.indexOf(l)+1],pages=lessonPages(l,forMe);let i=0;
   const home=l.id.startsWith('6.')?'#prayer':l.id.startsWith('9.')?'#adhkar':'#learn';
-  const draw=()=>{stop();stop=()=>{};const end=i===pages.length,p=pages[i];app.className='lesson';
+  const draw=()=>{hush();stop();stop=()=>{};const end=i===pages.length,p=pages[i];app.className='lesson';
     app.innerHTML=`${bar(esc(c(l.title)),end?'':p.sub||'',home)}<div class="prog" aria-hidden="true">${pages.map((_,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</div>${i===0&&isFallback(l.title)?`<p class="hint pad">${t('enOnly')}</p>`:''}
     <main class="page">${end?`<div class="fin">${badge('✓',1)}<h2>${t('finished')}</h2><p class="muted">${t('finishedSub')}</p></div>`:p.html}</main>
     <footer class="foot">${i?`<button class="cta soft" id="pv">${end?t('again'):t('prev')}</button>`:''}<button class="cta" id="nx">${end?(after?t('nextLesson'):t('toLessons')):i===pages.length-1?t('done'):t('next')}</button></footer>`;
     scrollTo(0,0);if(!end&&p.mount)stop=p.mount(app)||stop;
+    onVoices(null);if(!end&&p.read?.length)reader(p.read);
     $('#nx').onclick=()=>{if(end)return go(after?href(after):home);i++;if(i===pages.length&&!S.done.includes(l.id))save({done:[...S.done,l.id]});draw()};
     if(i)$('#pv').onclick=()=>{i=end?0:i-1;draw()};
     app.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const x=b.previousElementSibling.classList.toggle('clamp');b.textContent=t(x?'more':'less')})};
@@ -140,7 +154,7 @@ function lesson(l){
 }
 
 function route(){
-  clearInterval(timer);stop();stop=()=>{};offCompass();offCompass=()=>{};
+  clearInterval(timer);hush();stop();stop=()=>{};offCompass();offCompass=()=>{};
   if(!S.sex||!S.lang)return welcome();
   const h=location.hash.slice(1),m=h.match(/^lesson-(\d+)-(\d+)$/),l=m&&byId[m[1]+'.'+m[2]];
   scrollTo(0,0);
