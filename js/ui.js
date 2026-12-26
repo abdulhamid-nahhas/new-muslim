@@ -18,11 +18,23 @@ export const cityName = () => {
 export const jumuah = k => (k === 'dhuhr' && S.sex === 'men' && dayIn(place(S).tz).getDay() === 5 ? 'jumuah' : k);
 export const modeSwitch = () =>
   `<button class="mode" role="switch" aria-checked="${S.theme === 'dark'}" aria-label="${t('nightMode')}">${icon('sun', 18)}${icon('moon', 18)}</button>`;
-// Day is the default; the choice is kept on the device.
+// The looks, and the colours of the soft one. The first of each is the default, which tokens.css holds; the rest are in themes.css.
+export const LOOKS = {
+  style: ['soft', 'clear', 'drops', 'smoke', 'liquid'],
+  accent: ['orange', 'green', 'teal', 'blue', 'purple', 'rose'],
+  tone: ['stone', 'sand', 'sage', 'sky', 'blush'],
+};
+// Day is the default; the choices are kept on the device. index.html sets the same attributes before the first paint.
 export const theme = () => {
-  const dark = S.theme === 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name=theme-color]').content = dark ? '#1E1F23' : '#E6E5E1';
+  const dark = S.theme === 'dark',
+    h = document.documentElement;
+  h.dataset.theme = dark ? 'dark' : 'light';
+  for (const [k, all] of Object.entries(LOOKS)) {
+    const own = all.indexOf(S[k]) > 0 && (k === 'style' || LOOKS.style.indexOf(S.style) < 1);
+    if (own) h.dataset[k] = S[k];
+    else delete h.dataset[k];
+  }
+  $('meta[name=theme-color]').content = getComputedStyle(document.body).backgroundColor;
   document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-checked', dark));
 };
 export const lessonRow = l =>
@@ -47,16 +59,22 @@ export const short = (d, tz) =>
     .map(x => x.value)
     .join('')
     .trim();
+// Where the lens in the bar was, so that it slides from there.
+let lens = 0;
 export const shell = (tab, html) => {
   app.className = 'tabbed';
-  app.innerHTML = `${html}<nav class="tabs" aria-label="${t('app')}">${[
+  app.innerHTML = `${html}<nav class="tabs" style="--i:${lens}" aria-label="${t('app')}">${[
     ['today', 'today'],
     ['learn', 'learn'],
     ['prayer', 'clock'],
     ['adhkar', 'sun'],
   ]
     .map(([k, i]) => `<a href="#${k}"${k === tab ? ' aria-current="page"' : ''}>${icon(i, 25)}<span>${t(k)}</span></a>`)
-    .join('')}</nav>`;
+    .join('')}<i class="lens" aria-hidden="true"></i></nav>`;
+  const bar = app.lastElementChild;
+  lens = ['today', 'learn', 'prayer', 'adhkar'].indexOf(tab);
+  // Reading a size makes the browser take the old place first.
+  if (bar.offsetWidth) bar.style.setProperty('--i', lens);
 };
 export const stageBadge = (g, i) => (stageDone(g) ? `<span class="won">${badge('✓')}</span>` : badge(n(i + 1)));
 export const span = (h, m) => {

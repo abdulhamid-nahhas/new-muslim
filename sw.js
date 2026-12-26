@@ -5,6 +5,7 @@ const CORE = [
   'css/fonts.css',
   'css/tokens.css',
   'css/app.css',
+  'css/themes.css',
   ...['ar', 'en', 'ur', 'bn'].map(x => `data/${x}.json`),
   'fonts/amiri-quran-arabic-400-normal.woff2',
   'fonts/vazirmatn-arabic-wght-normal.woff2',

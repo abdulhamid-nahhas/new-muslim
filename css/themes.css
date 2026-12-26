@@ -1,0 +1,133 @@
+/* The looks a person can choose in the settings. tokens.css holds the first one, the soft raised look; this file has
+   its colours (data-accent, data-tone) and four more looks (data-style). A page without these attributes is not touched.
+   data-pv gives a small preview in the settings the same colours as the look it stands for. */
+
+/* Colours of the soft look: the accent, then the shade of page and text. */
+[data-accent=orange],[data-style] [data-pv=soft]{--primary:light-dark(#E8613A,#F0693F);--on:light-dark(#1D1008,#1D1E22);--accent-ink:light-dark(#9C3511,#FF9A75)}
+[data-accent=green]{--primary:light-dark(#3BA675,#45BF88);--on:light-dark(#04190E,#0A1F15);--accent-ink:light-dark(#0F5A38,#7FDDB1);--gold-line:light-dark(#2B7D58,#5CC596);--mid:light-dark(#2C8A5F,#359A6D)}
+[data-accent=teal]{--primary:light-dark(#2A9DA0,#45B9BB);--on:light-dark(#031A1B,#072022);--accent-ink:light-dark(#0B565A,#86DEDF);--gold-line:light-dark(#1F7A7D,#5AC3C5);--mid:light-dark(#218083,#329496)}
+[data-accent=blue]{--primary:light-dark(#4A8BDB,#5C9DED);--on:light-dark(#051426,#0B1726);--accent-ink:light-dark(#174C8E,#9CC6FF);--gold-line:light-dark(#3A73B8,#74ADF2);--mid:light-dark(#356FB8,#4680C8)}
+[data-accent=purple]{--primary:light-dark(#9275DB,#A58DEC);--on:light-dark(#10072A,#150C2E);--accent-ink:light-dark(#54319F,#CBBBFF);--gold-line:light-dark(#7557C0,#B09BF0);--mid:light-dark(#7859C4,#856BD0)}
+[data-accent=rose]{--primary:light-dark(#DF6A90,#EB7BA0);--on:light-dark(#2A0714,#2A0A17);--accent-ink:light-dark(#8F1F49,#FFA9C4);--gold-line:light-dark(#BB4A70,#EE8BAC);--mid:light-dark(#BF4C74,#C95A81)}
+[data-tone=stone],[data-style] [data-pv=soft]{--bg:light-dark(#E6E5E1,#1E1F23);--ink:light-dark(#25262A,#F1F1EF);--muted:light-dark(#595A60,#ACADB2);--hi:light-dark(#FFFFFF,#2C2E34);--lo:light-dark(#C3C1BA,#0E0F11);--glass:var(--bg);--nav:var(--bg);--btn:transparent;--scene:none;--r:20px;--up-s:-3px -3px 7px var(--hi),3px 3px 7px var(--lo);--in:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi)}
+[data-tone=sand]{--bg:light-dark(#EAE1D0,#231D16);--ink:light-dark(#2B2418,#F5EFE5);--muted:light-dark(#5F5546,#BDB2A2);--line:light-dark(#D3C8B4,#3B3329);--track:light-dark(#D3C8B4,#3A3228);--hi:light-dark(#FFFAEF,#342C22);--lo:light-dark(#C7BCA6,#110D08);--knob:light-dark(#FBF6EC,#54493B)}
+[data-tone=sage]{--bg:light-dark(#DDE6DF,#18211C);--ink:light-dark(#1C2821,#EDF4EF);--muted:light-dark(#4C5B52,#A9B8AF);--line:light-dark(#C5D0C8,#2E3A33);--track:light-dark(#C5D1C8,#2D3932);--hi:light-dark(#F8FFFA,#26322B);--lo:light-dark(#B7C3BA,#0A100D);--knob:light-dark(#F5FAF6,#44534A)}
+[data-tone=sky]{--bg:light-dark(#DDE4ED,#171E29);--ink:light-dark(#1B2430,#EDF2F9);--muted:light-dark(#4D5969,#A8B4C5);--line:light-dark(#C5CEDA,#2D3746);--track:light-dark(#C5CEDA,#2C3645);--hi:light-dark(#F9FCFF,#253042);--lo:light-dark(#B6C0CE,#090E16);--knob:light-dark(#F5F9FD,#445063)}
+[data-tone=blush]{--bg:light-dark(#ECE0E0,#251B1E);--ink:light-dark(#2E2022,#F7EEEF);--muted:light-dark(#625053,#BFAEB1);--line:light-dark(#D6C7C8,#3D3034);--track:light-dark(#D6C7C8,#3C2F33);--hi:light-dark(#FFF7F7,#37292D);--lo:light-dark(#C9B8B9,#120B0D);--knob:light-dark(#FCF5F5,#57464B)}
+
+/* The four other looks. --bg is the plain colour under the scene, --scene the picture behind everything,
+   --glass a card, --btn a button or the chosen option, --well a track or a sunken field, --nav the bar at the bottom. */
+[data-style=clear],[data-pv=clear]{
+  --bg:light-dark(#E6EEF7,#0E1624);--ink:light-dark(#16202D,#F2F6FC);--muted:light-dark(#36445A,#C9D5E7);
+  --primary:light-dark(#1A5BB0,#8FC0FF);--on:light-dark(#FFFFFF,#071A33);--accent-ink:light-dark(#164E98,#B4D5FF);--gold-line:light-dark(#3D76BE,#7FB2F2);--mid:light-dark(#4C86CC,#5C8FCF);
+  --glass:light-dark(#FFFFFF85,#22304699);--btn:light-dark(#FFFFFF9E,#FFFFFF17);--well:light-dark(#5F6F8224,#0A122036);--nav:light-dark(#FFFFFFA3,#1C2C46D9);
+  --rim:light-dark(#FFFFFFC7,#FFFFFF2E);--top:light-dark(#FFFFFF,#FFFFFF66);--shade:light-dark(#2A3A521F,#00000059);--line:light-dark(#5F6F8238,#FFFFFF24);--track:light-dark(#5F6F8240,#FFFFFF2E);
+  --r:24px;--r-lg:28px;--w1:light-dark(#A9C9EA,#1F416B);--w2:light-dark(#D5DCF6,#2D3763);--w3:light-dark(#F6DBE2,#54405F);--w4:light-dark(#8FB8E0,#173A5F);
+  --scene:linear-gradient(160deg,var(--w1),var(--w2))}
+[data-style=drops],[data-pv=drops]{
+  --bg:light-dark(#EBE7F3,#16131F);--ink:light-dark(#262138,#F5F2FC);--muted:light-dark(#4E4766,#C8C0DC);
+  --primary:light-dark(#5A4A94,#CABDF6);--on:light-dark(#FFFFFF,#1D1636);--accent-ink:light-dark(#514186,#D2C7F8);--gold-line:light-dark(#7C6CB4,#AB9BDE);--mid:light-dark(#8576BC,#8E7FC0);
+  --glass:light-dark(#FFFFFF80,#3E365680);--btn:light-dark(#FFFFFF99,#FFFFFF1F);--well:light-dark(#554E6E1F,#0C091433);--nav:light-dark(#FFFFFFA8,#352D4CDB);
+  --rim:light-dark(#FFFFFFC7,#FFFFFF2B);--top:light-dark(#FFFFFF,#FFFFFF61);--shade:light-dark(#3A2F6221,#00000059);--line:light-dark(#554E6E33,#FFFFFF24);--track:light-dark(#554E6E38,#FFFFFF2E);
+  --r:30px;--r-lg:34px;
+  --scene:radial-gradient(70% 46% at 12% 12%,light-dark(#CFDCF5,#283A5F),transparent),radial-gradient(70% 46% at 96% 42%,light-dark(#D9CBEF,#43336B),transparent),radial-gradient(80% 44% at 10% 92%,light-dark(#F5D9E1,#523347),transparent)}
+[data-style=smoke],[data-pv=smoke]{
+  --bg:light-dark(#E9E4DC,#17181A);--ink:light-dark(#29231C,#F6F4F1);--muted:light-dark(#544B40,#CFCBC5);
+  --primary:light-dark(#6F4C22,#ECD0A8);--on:light-dark(#FFFFFF,#2A1D0C);--accent-ink:light-dark(#66451E,#F5E2C6);--gold-line:light-dark(#97703F,#C3A67C);--mid:light-dark(#97703F,#A98C62);
+  --glass:light-dark(#FFFCF785,#46464A80);--btn:light-dark(#FFFCF7A3,#FFFFFF14);--well:light-dark(#5A514621,#0B0B0C38);--nav:light-dark(#FFFCF7AB,#3A3A3EDB);
+  --rim:light-dark(#FFFFFFB3,#FFFFFF26);--top:light-dark(#FFFFFF,#FFFFFF52);--shade:light-dark(#5239181F,#00000061);--line:light-dark(#5A514636,#FFFFFF21);--track:light-dark(#5A51463B,#FFFFFF2B);
+  --r:22px;--r-lg:26px;
+  --scene:radial-gradient(80% 44% at 84% 14%,light-dark(#E6CFAE,#66513A),transparent),radial-gradient(80% 50% at 0 72%,light-dark(#C9D2D6,#33414A),transparent)}
+[data-style=liquid],[data-pv=liquid]{
+  --ball:#C9F04D;--on-ball:#1A2100;
+  --bg:light-dark(#EDE7F8,#1B1728);--ink:light-dark(#231A3A,#F7F4FF);--muted:light-dark(#574D70,#B9B1CD);
+  --primary:light-dark(#5B3FA0,var(--ball));--on:light-dark(#FFFFFF,#1A2100);--accent-ink:light-dark(#543A95,var(--ball));--gold-line:light-dark(#7A5FC0,var(--ball));--mid:light-dark(#8A72C8,#8D80B4);
+  --glass:light-dark(#FFFFFF,#251F36);--btn:light-dark(#F3EEFC,#332B49);--well:light-dark(#E9E1F7,#1A1527);--nav:light-dark(#FFFFFF,#2B2440);
+  --rim:light-dark(#FFFFFF,#FFFFFF17);--top:light-dark(#FFFFFF,#FFFFFF1F);--shade:light-dark(#4B348026,#00000059);--line:light-dark(#DDD4F0,#FFFFFF1C);--track:light-dark(#DDD4F0,#FFFFFF24);
+  --r:22px;--r-lg:26px;
+  --scene:radial-gradient(70% 40% at 50% 104%,color-mix(in srgb,var(--ball) 34%,transparent),transparent),linear-gradient(light-dark(#F6F2FD,#332B49),light-dark(#E4DCF4,#15121F))}
+/* The colour of the ball and of the light under it follows the page. */
+[data-style=liquid]:has(.tabs a:nth-child(2)[aria-current]){--ball:#FFB84D;--on-ball:#2A1700}
+[data-style=liquid]:has(.tabs a:nth-child(3)[aria-current]){--ball:#7FE3FF;--on-ball:#00212B}
+[data-style=liquid]:has(.tabs a:nth-child(4)[aria-current]){--ball:#FF9F80;--on-ball:#2E0D00}
+
+[data-style],[data-pv]:not([data-pv=soft]){
+  --card:var(--bg);--calm:var(--btn);--gold:var(--accent-ink);--knob:light-dark(#FFFFFF,#E9ECF2);--hi:transparent;--lo:var(--shade);
+  --edge:inset 0 0 0 1px var(--rim),inset 0 1px 1px var(--top);
+  --up:var(--edge),0 8px 26px var(--shade);--up-s:var(--edge),0 3px 10px var(--shade);
+  --in:inset 0 1px 3px var(--shade);--in-s:inset 0 1px 2px var(--shade)}
+[data-style] body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--scene);pointer-events:none}
+/* Flowing colour for the glass to bend: the shapes are masks, so that they take the day and night colours. */
+[data-style=clear] body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,var(--w3),var(--w4));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 620' preserveAspectRatio='none'%3E%3Cpath d='M-20 90C90 10 180 190 360 60v150C240 300 130 130-20 260zM-20 330c130-100 210 60 380-50v150c-150 90-240-60-380 40zM-20 560c120-70 220 40 380-50v130H-20z'/%3E%3C/svg%3E") center/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 620' preserveAspectRatio='none'%3E%3Cpath d='M-20 90C90 10 180 190 360 60v150C240 300 130 130-20 260zM-20 330c130-100 210 60 380-50v150c-150 90-240-60-380 40zM-20 560c120-70 220 40 380-50v130H-20z'/%3E%3C/svg%3E") center/100% 100%}
+
+/* Surfaces. */
+[data-style] :is(.pray,.go,.trip,.leaf,.list,.secs>*,.time,.tog,.qrow,.ev,.say,.facts,.artbox,.pick button,.opts button,.hcard,.hbig,.tile,.note){background:var(--glass)}
+[data-style] :is(.hcard,.hbig,.tile,.note,.artbox){box-shadow:var(--up-s)}
+[data-style] :is(.round,.pill,.chips button,.ref,.listen,.cta.soft,.forms>*,.ctl button,.five .on,.langs [aria-pressed=true],.chips [aria-pressed=true],.time.on,.pick [aria-pressed=true]){background:var(--btn)}
+[data-style] :is(.five,.langs,.ico,.stage,.glyph,input[type=search],select,.meter,.tog i,.tick,.secs details .list){background:var(--well)}
+[data-style] :is(.leaf .ev,.time.sub){background:none}
+[data-style] :is(.chips,.pick) [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--primary)}
+[data-style] .time.on{box-shadow:inset 0 0 0 2px var(--primary),0 3px 10px var(--shade)}
+[data-style] .secs details .list{box-shadow:none}
+[data-style] select option{background:var(--bg);color:var(--ink)}
+[data-style] .round.main,[data-style] .cta:not(.soft){background:var(--primary);color:var(--on)}
+[data-style] .cta{border-radius:27px}
+[data-style] .tick.on{background:var(--primary)}
+[data-style] .mosque{border:0;box-shadow:var(--up)}
+[data-style] .mode::before{background:var(--well)}
+[data-style] .badge:not(.big){color:var(--btn)}[data-style] .won .badge{color:var(--primary)}[data-style] .badge svg{filter:none}
+[data-style] :is(.dial,.counter) svg{filter:drop-shadow(0 6px 12px var(--shade))}
+[data-style] .ring{background:none}[data-style] .ring::before{inset:0;background:conic-gradient(var(--primary) calc(var(--v)*1%),var(--track) 0);-webkit-mask:radial-gradient(closest-side,#0000 77%,#000 79%);mask:radial-gradient(closest-side,#0000 77%,#000 79%)}
+[data-style] .leaf{border-radius:var(--r-lg)}
+/* The buttons under a lesson: what scrolls behind them is blurred and fades out. */
+[data-style] .foot{background:none}[data-style] .foot::before{content:'';position:absolute;z-index:-1;inset:-14px 0 0;background:linear-gradient(transparent,var(--bg) 60%);pointer-events:none}
+@media(min-width:561px){[data-style] .foot::before{border-radius:24px}}
+
+/* The bar at the bottom is one piece in every look, with a lens that slides to the open page. */
+@property --i{syntax:'<number>';inherits:true;initial-value:0}
+.lens{display:none}
+[data-style] .tabs{background:var(--nav);border-radius:34px;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);transition:--i .45s cubic-bezier(.4,1.3,.5,1)}
+[data-style] .tabs::before{display:none}
+[data-style] .tabs a{z-index:1;color:var(--ink);border-radius:28px}
+[data-style] .tabs [aria-current]{box-shadow:none;color:var(--accent-ink)}[data-style] .tabs [aria-current] .i{color:inherit}
+[data-style] .lens{display:block;position:absolute;top:6px;bottom:6px;width:calc((100% - 12px)/4);inset-inline-start:calc(6px + var(--i)*(100% - 12px)/4);border-radius:28px;background:var(--btn);box-shadow:var(--up-s);pointer-events:none}
+
+/* 1 Clear glass: real blur, because the shapes behind it have edges. */
+[data-style=clear] :is(.pray,.go,.trip,.leaf,.main>.list,.secs>*,.hcard,.tile,.artbox){-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+[data-style=clear] :is(.list,.time,.tog,.qrow,.ev,.note){--glass:light-dark(#FFFFFF9E,#223046B8)}
+/* 2 Drops: round, swelling shapes with light gathered at the edges. */
+[data-style=drops]{--drop:inset 0 -9px 16px light-dark(#FFFFFF7A,#FFFFFF14),inset 0 7px 14px light-dark(#FFFFFF9E,#FFFFFF24),0 5px 14px var(--shade)}
+[data-style=drops] :is(.round:not(.main),.ico,.lens){box-shadow:var(--edge),var(--drop)}[data-style=drops] .ico{border-radius:50%;background:var(--btn)}
+[data-style=drops] .badge svg{display:none}[data-style=drops] .badge{border-radius:50%;background:var(--btn);box-shadow:var(--edge),var(--drop)}[data-style=drops] :is(.won .badge,.badge.big){background:var(--primary)}
+[data-style=drops] .stats .ring,[data-style=drops] .go .ring{border-radius:50%;box-shadow:var(--drop)}
+[data-style=drops] .five{border-radius:26px}[data-style=drops] .five .on{border-radius:22px}
+[data-style=drops] .counter path{display:none}[data-style=drops] .counter{border-radius:50%;background:var(--btn);box-shadow:var(--edge),var(--drop)}
+/* 3 Smoke: quiet and dim, the time large and thin, and only the open page named in the bar. */
+[data-style=smoke] .now b{font-size:2.5em;font-weight:300}
+[data-style=smoke] .lens{display:none}
+[data-style=smoke] .tabs{inset-inline:26px;max-width:460px;gap:2px}
+[data-style=smoke] .tabs a{flex:1 1 0;flex-direction:row;gap:0;min-height:52px;font-size:15px}
+[data-style=smoke] .tabs a span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap}
+[data-style=smoke] .tabs [aria-current]{flex-grow:2.4;gap:8px;background:var(--btn);box-shadow:var(--up-s)}[data-style=smoke] .tabs [aria-current] span{max-width:110px;opacity:1}
+/* 4 Liquid bar: the bar opens around a ball that carries the icon. */
+[data-style=liquid] .tabs{--x:calc(6px + (var(--i) + .5)*(100% - 12px)/4);background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;filter:drop-shadow(0 8px 14px var(--shade))}
+[data-style=liquid] .tabs::before{display:block;inset:0;border-radius:24px;background:var(--nav);-webkit-mask:radial-gradient(circle 33px at var(--x) 2px,#0000 97%,#000);mask:radial-gradient(circle 33px at var(--x) 2px,#0000 97%,#000)}
+[data-style=liquid] [dir=rtl] .tabs,[data-style=liquid][dir=rtl] .tabs{--x:calc(100% - 6px - (var(--i) + .5)*(100% - 12px)/4)}
+[data-style=liquid] .lens{top:-24px;bottom:auto;width:50px;height:50px;border-radius:50%;background:var(--ball);box-shadow:0 6px 18px color-mix(in srgb,var(--ball) 45%,transparent);inset-inline-start:calc(6px + (var(--i) + .5)*(100% - 12px)/4 - 25px)}
+[data-style=liquid] .tabs a{color:var(--muted)}[data-style=liquid] .tabs [aria-current]{color:var(--ink)}[data-style=liquid] .tabs [aria-current] .i{color:var(--on-ball);transform:translateY(-24px)}
+[data-style=liquid] :is(.round.main,.cta:not(.soft)){background:var(--ball);color:var(--on-ball)}
+[data-style=liquid] #app.tabbed{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+
+/* Choosing a look. */
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px}
+.looks button{padding:0 0 6px;border-radius:20px;font-size:max(13px,.86em);line-height:1.4;display:flex;flex-direction:column;gap:7px;align-items:center}
+.looks .pv{position:relative;display:block;width:100%;height:112px;border-radius:18px;overflow:hidden;background:var(--scene,none) var(--bg);outline:1px solid var(--line)}
+.looks [aria-pressed=true]{font-weight:700;color:var(--accent-ink)}.looks [aria-pressed=true] .pv{outline:3px solid var(--primary);outline-offset:2px}
+.pv i{position:absolute;display:block}.pv .c{inset:12px 12px auto;height:36px;border-radius:calc(var(--r)*.45);background:var(--glass,var(--bg));box-shadow:var(--up-s)}.pv .d{top:56px;inset-inline-start:12px;width:38px;height:16px;border-radius:9px;background:var(--primary)}
+.pv .n{inset:auto 9px 9px;height:20px;border-radius:12px;background:var(--nav,var(--bg));box-shadow:var(--up-s)}.pv .l{bottom:12px;inset-inline-start:13px;width:22px;height:14px;border-radius:8px;background:var(--btn,transparent);box-shadow:var(--in)}
+.pv[data-pv=drops] .d{width:20px;height:20px;border-radius:50%;box-shadow:34px 0 0 var(--btn),-34px 0 0 var(--btn)}.pv[data-pv=smoke] .l{width:32px;background:var(--primary)}.pv[data-pv=liquid] .l{bottom:18px;width:20px;height:20px;border-radius:50%;background:var(--ball)}
+.dots button{display:flex;align-items:center;gap:8px}.dots i{width:22px;height:22px;border-radius:50%;flex:none;background:var(--primary);box-shadow:inset 0 0 0 1px #0002}.dots.tones i{background:linear-gradient(135deg,var(--bg) 50%,var(--ink) 50%);box-shadow:0 0 0 1px var(--muted)}
+
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){[data-style]{--glass:light-dark(#FFFFFF,#2A2C33)!important;--nav:light-dark(#FFFFFF,#2A2C33)!important}[data-style] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
