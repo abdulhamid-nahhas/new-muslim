@@ -1,113 +1,16 @@
-// Turns one lesson into pages, by its template, and runs its activities.
+// Turns one lesson into pages, by its template.
 import { t, c, n, getLang, shown } from './i18n.js';
 import { icon, badge, pattern, lessonArt } from './art.js';
 import { esc, $ } from './dom.js';
-import { S, save } from './store.js';
-import { refOf } from './app.js';
-const arUi = () => getLang() === 'ar',
-  latin = () => !['ar', 'ur'].includes(getLang());
+import { S } from './store.js';
+import { byId, forMe, href, refOf } from './content.js';
+import { arUi, latin, mean, clamp, also, ownTr, ev, evs } from './evidence.js';
+import { gl } from './terms.js';
+import { snd, bindPlay } from './listen.js';
+import { play, stopSound } from './audio.js';
+import { ACTIVITIES } from './activities.js';
+
 const calmMotion = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-// A published translation is a string, or {text, footnotes}; the footnotes stay with it.
-const mean = (o, force) => {
-  const l = getLang(),
-    v = o?.[l] || (l === 'ar' && !force ? '' : o?.en);
-  if (!v) return '';
-  if (typeof v === 'string') return esc(v);
-  return (
-    esc(v.text) +
-    (v.footnotes ? `<details class="fn"><summary>${t('notes')}</summary><p>${esc(v.footnotes)}</p></details>` : '')
-  );
-};
-let GL = [];
-export const setGlossary = g => (GL = g);
-// The first use of a glossary term in a text opens its one-line meaning.
-const gl = o => {
-  let s = esc(c(o));
-  const g = GL.map(x => [esc(c(x.term)), x])
-    .filter(
-      ([w]) =>
-        w.length > 3 &&
-        new RegExp('(^|[\\s(«])' + w.replace(/[^\p{L}\p{N}\s]/gu, '.') + '(?=$|[\\s.,،:;)»])', 'iu').test(s),
-    )
-    .sort((a, b) => b[0].length - a[0].length)[0];
-  if (!g) return s;
-  const i = s.toLowerCase().indexOf(g[0].toLowerCase());
-  return i < 0
-    ? s
-    : s.slice(0, i) +
-        `<button class="gl" data-gl="${GL.indexOf(g[1])}">${s.slice(i, i + g[0].length)}</button>` +
-        s.slice(i + g[0].length);
-};
-export const showTerm = i => {
-  const d = document.createElement('dialog');
-  d.className = 'sheet';
-  d.innerHTML = `<h2>${esc(c(GL[i].term))}</h2><p>${esc(c(GL[i].definition))}</p><button class="cta soft" style="margin-top:16px">${t('close')}</button>`;
-  document.body.append(d);
-  d.onclick = e => {
-    if (e.target === d || e.target.closest('.cta')) d.close();
-  };
-  d.onclose = () => d.remove();
-  d.showModal();
-};
-const clamp = (s, max, cls) =>
-  s.length > max
-    ? `<p class="${cls} clamp" lang="ar" dir="rtl">${esc(s)}</p><button class="link" data-more>${t('more')}</button>`
-    : `<p class="${cls}" lang="ar" dir="rtl">${esc(s)}</p>`;
-function also(e) {
-  return (e.also_in || [])
-    .map(
-      a =>
-        `<small>${t(a.relation === 'similar_wording' ? 'similar' : 'alsoIn')} ${esc(c(a.name))} ${n(a.number)}</small>`,
-    )
-    .join('');
-}
-// Says so where the translation of a hadith is the site's own and not a published one.
-const ownTr = e => (e.own?.includes(getLang()) ? `<small>${t('ownTr')}</small>` : '');
-export function ev(e) {
-  const src = e.url
-    ? `<a class="ref" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(refOf(e))} ${icon('link', 15)}</a>`
-    : `<span class="ref">${esc(refOf(e))}</span>`;
-  if (e.kind === 'quran')
-    return `<article class="ev">${e.ayat
-      .map(a => {
-        const m = mean(a.meaning),
-          full = (a.full_verse_languages || []).includes(getLang());
-        return `<p class="qr" lang="ar" dir="rtl">${esc(a.text_ar)}</p>${m ? (full ? `<details><summary>${t('fullMeaning')}</summary><div>${m}</div></details>` : `<div class="mean">${m}</div>`) : ''}`;
-      })
-      .join('')}${src}${e.is_excerpt ? `<small>${t('excerpt')}</small>` : ''}</article>`;
-  if (e.kind === 'hadith') {
-    const m = mean(e.meaning),
-      x = esc(c(e.explanation));
-    if (e.display === 'ref_only') return `<article class="ev">${src}</article>`;
-    return `<article class="ev">${clamp(e.text_ar, 330, 'hd')}${m ? (!e.own?.includes(getLang()) && (e.meaning_is_full_text || m.length > 420) ? `<details><summary>${t('hadithMeaning')}</summary><div>${m}</div></details>` : `<div class="mean">${m}</div>`) : x ? `<p class="mean">${x}</p>` : ''}${src}${ownTr(e)}${e.narrator ? `<small>${t('narrator')} ${esc(c(e.narrator))}</small>` : ''}${also(e)}${e.is_excerpt ? `<small>${t('excerptH')}</small>` : ''}</article>`;
-  }
-  return `<article class="ev">${e.text_ar ? `<p>${esc(c({ ar: e.text_ar, en: e.meaning?.en, ...e.meaning }))}</p>` : ''}${src}</article>`;
-}
-const evs = l => (l?.length ? `<section class="evs"><h3>${t('evidence')}</h3>${l.map(ev).join('')}</section>` : '');
-let player;
-export const stopSound = () => player?.pause();
-const snd = (f, cls = 'listen') =>
-  f ? `<button class="${cls}" data-play="${esc(f)}">${icon('sound', 22)}<span>${t('play')}</span></button>` : '';
-// Each button takes turns: normal speed, then slow, then normal again.
-const bindPlay = r => {
-  r.querySelectorAll('[data-play]').forEach(b => {
-    let slow = false;
-    const label = b.querySelector('span');
-    b.onclick = () => {
-      player?.pause();
-      const me = (player = new Audio(b.dataset.play)),
-        reset = () => {
-          if (player === me || !b.isConnected) label.textContent = t('play');
-        };
-      player.defaultPlaybackRate = player.playbackRate = slow ? 0.55 : 1;
-      label.textContent = t(slow ? 'playSlow' : 'play');
-      player.onended = player.onpause = reset;
-      slow = !slow;
-      player.play().catch(reset);
-    };
-  });
-  return () => player?.pause();
-};
 const reciteBox = r =>
   !r.ar
     ? ''
@@ -118,14 +21,13 @@ const sceneOf = i =>
     : null;
 const links = i =>
   (i.links || [])
-    .filter(x => /^\d+\.\d+$/.test(x) && titles[x] && (!titles[x].who || titles[x].who === S.sex))
-    .map(x => `<a class="pill" href="#lesson-${x.replace('.', '-')}">${icon('learn', 20)}${esc(c(titles[x]))}</a>`)
+    .map(x => byId[x])
+    .filter(l => l && forMe(l))
+    .map(l => `<a class="pill" href="${href(l)}">${icon('learn', 20)}${esc(c(l.title))}</a>`)
     .join('');
-let titles = {};
-export const setTitles = o => (titles = o);
 const stage = () =>
   `<div class="stage"><svg viewBox="0 0 300 300" aria-hidden="true"></svg><div class="ctl"><button data-pp aria-label="${t('play')}">II</button></div></div>`;
-function animate(r, scene, rep = 1) {
+function animate(r, scene) {
   const svg = $('.stage svg', r),
     btn = $('[data-pp]', r),
     ms = 4800;
@@ -159,7 +61,7 @@ function animate(r, scene, rep = 1) {
 // What the device's voice may read on a page: explanations only.
 const tell = (...a) =>
   a.filter(o => c(o)).map(o => ({ lang: typeof o === 'string' ? getLang() : shown(o), text: c(o) }));
-export function lessonPages(l, forMe) {
+export function lessonPages(l) {
   const items = l.items.filter(forMe),
     E = l.evidence || [],
     P = [],
@@ -169,6 +71,14 @@ export function lessonPages(l, forMe) {
     P.push({
       read: tell(l.title, l.summary),
       html: `<div class="artbox">${lessonArt(l)}</div><h2 class="big">${esc(c(l.title))}</h2><p class="lead">${esc(c(l.summary))}</p>`,
+    });
+  // What eases the way for a beginner, such as what to say before al-Fatiha is learned.
+  const note = () =>
+    l.note &&
+    P.push({
+      sub: t('goodToKnow'),
+      read: tell(l.note.text),
+      html: `<div class="tile t1">${pattern('currentColor', 0.05)}${icon('heart', 40)}<p>${gl(l.note.text)}</p></div>${l.note.recite ? reciteBox(l.note.recite) : ''}${evs(l.note.evidence)}`,
     });
   if (T === 'hadith') {
     for (const it of items) {
@@ -182,6 +92,7 @@ export function lessonPages(l, forMe) {
     }
   } else if (T === 'steps') {
     intro();
+    note();
     items.forEach((it, i) => {
       const sc = sceneOf(it);
       P.push({
@@ -200,7 +111,7 @@ export function lessonPages(l, forMe) {
     });
   } else if (T === 'surah') P.push(surah(l, items));
   else if (T === 'dhikr') items.forEach((it, i) => P.push(dhikr(it, num(i))));
-  else if (T === 'letter') items.length && P.push(letter(l, items));
+  else if (T === 'letter') items.length && P.push(letter(l));
   else {
     intro();
     if (T === 'quick_ref' || T === 'care')
@@ -254,10 +165,9 @@ export function lessonPages(l, forMe) {
   }
   if (E.length) P.push({ sub: t('evidence'), html: `<h2 class="big">${t('evidences')}</h2>${E.map(ev).join('')}` });
   for (const a of l.activities || []) {
-    const x = ACT[a.type]?.(
+    const x = ACTIVITIES[a.type]?.(
       a.data || {},
       l,
-      items,
       T === 'steps' && a.data?.items ? a.data.items.map(x => items.find(i => i.id === x)).filter(Boolean) : items,
     );
     if (x) P.push({ sub: t('activity'), ...x });
@@ -274,14 +184,22 @@ function surah(l, items) {
       .join('')}</div>`,
     mount: r => {
       const sp = $('#sp', r);
-      let au;
+      let whole;
       if (sp) {
-        au = new Audio(l.surah_audio.file);
-        au.preload = 'none';
-        const f = () => ($('span', sp).textContent = t(au.paused ? 'play' : 'stopP'));
-        au.onplay = au.onpause = au.onended = f;
-        sp.onclick = () => (au.paused ? au.play().catch(() => {}) : au.pause());
-        $('#rp', r).onchange = e => (au.loop = e.target.checked);
+        const label = $('span', sp),
+          repeat = $('#rp', r);
+        sp.onclick = () => {
+          if (whole) return stopSound();
+          whole = play(l.surah_audio.file, {
+            loop: repeat.checked,
+            done: () => {
+              whole = null;
+              label.textContent = t('play');
+            },
+          });
+          label.textContent = t('stopP');
+        };
+        repeat.onchange = () => whole && (whole.loop = repeat.checked);
       }
       const b = $('#hd', r);
       b.onclick = () => {
@@ -290,22 +208,19 @@ function surah(l, items) {
         b.setAttribute('aria-pressed', h);
       };
       r.querySelectorAll('.ayat article').forEach(a => (a.onclick = () => a.classList.toggle('peek')));
-      const off = bindPlay(r);
-      return () => {
-        au?.pause();
-        off();
-      };
+      return bindPlay(r);
     },
   };
 }
 function dhikr(it, sub) {
-  const r = it.recite[0],
-    max = r.count || 0,
+  // Most have one text. The testimony of faith has two, said one after the other.
+  const R = it.recite,
+    max = R.length === 1 ? R[0].count || 0 : 0,
     C = 2 * Math.PI * 78;
   return {
     sub,
     read: tell(it.title, it.text),
-    html: `<div class="mid">${it.title ? `<h2>${esc(c(it.title))}</h2>` : ''}${r.ar ? `<p class="${it.quran_ref ? 'qr' : 'hd' + (r.ar.length < 110 ? ' xl' : '')}" lang="ar" dir="rtl">${esc(r.ar)}</p>` : ''}<div class="chips" style="justify-content:center">${links(it)}</div>${latin() && r.translit ? `<p class="tl" dir="ltr">${esc(r.translit)}</p>` : ''}<div class="muted">${mean(r.meaning)}</div>${it.text ? `<p>${gl(it.text)}</p>` : ''}${snd(r.audio?.file)}${max > 1 ? `<button class="counter" aria-label="${t('count')}"><svg viewBox="0 0 236 236" aria-hidden="true"><path d="M36 36h164v164H36zM118 2l116 116-116 116L2 118z" fill="var(--calm)"/><circle cx="118" cy="118" r="78" fill="var(--bg)" stroke="var(--track)" stroke-width="8"/><circle id="arc" cx="118" cy="118" r="78" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 118 118)"/></svg><span><b id="ct"></b>${t('of')} ${n(max)}</span></button><button class="link" id="rs">${t('resetC')}</button>` : ''}</div>${evs(it.evidence)}`,
+    html: `<div class="mid">${it.title ? `<h2>${esc(c(it.title))}</h2>` : ''}${R.map(r => `${r.ar ? `<p class="${it.quran_ref ? 'qr' : 'hd' + (r.ar.length < 110 ? ' xl' : '')}" lang="ar" dir="rtl">${esc(r.ar)}</p>` : ''}${latin() && r.translit ? `<p class="tl" dir="ltr">${esc(r.translit)}</p>` : ''}<div class="muted">${mean(r.meaning)}</div>${snd(r.audio?.file)}`).join('')}<div class="chips" style="justify-content:center">${links(it)}</div>${it.text ? `<p>${gl(it.text)}</p>` : ''}${max > 1 ? `<button class="counter" aria-label="${t('count')}"><svg viewBox="0 0 236 236" aria-hidden="true"><path d="M36 36h164v164H36zM118 2l116 116-116 116L2 118z" fill="var(--calm)"/><circle cx="118" cy="118" r="78" fill="var(--bg)" stroke="var(--track)" stroke-width="8"/><circle id="arc" cx="118" cy="118" r="78" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 118 118)"/></svg><span><b id="ct"></b>${t('of')} ${n(max)}</span></button><button class="link" id="rs">${t('resetC')}</button>` : ''}</div>${evs(it.evidence)}`,
     mount: r => {
       const off = bindPlay(r);
       if (max > 1) {
@@ -385,168 +300,3 @@ function letter(l) {
     },
   };
 }
-const ACT = {
-  build_pillars: d => ({
-    html: `<h2 class="big" id="bh">${t('pillarsHint')}</h2><div class="build">${d.pillars.map((p, i) => `<button data-i="${i}"><svg viewBox="0 0 52 170" aria-hidden="true"><path d="M0 170V52C0 34 14 28 26 10c12 18 26 24 26 42v118z"/></svg><span>${esc(c(p.label))}</span></button>`).join('')}</div><div class="base"></div>`,
-    mount: r => {
-      let k = 0;
-      r.querySelectorAll('.build button').forEach(
-        b =>
-          (b.onclick = () => {
-            if (b.classList.contains('on')) {
-              if (k === d.pillars.length) location.hash = '#lesson-' + d.pillars[b.dataset.i].link.replace('.', '-');
-              return;
-            }
-            b.classList.add('on');
-            if (++k === d.pillars.length) {
-              $('#bh', r).textContent = t('pillarsDone');
-              $('.base', r).classList.add('on');
-            }
-          }),
-      );
-    },
-  }),
-  match: d => ({
-    html: '<div id="mt"></div>',
-    mount: r => {
-      const P = d.pairs;
-      let k = 0;
-      const box = $('#mt', r);
-      const draw = () => {
-        if (k === P.length) {
-          box.innerHTML = `<div class="fin">${badge('✓', 1)}<h2>${t('matchDone')}</h2></div>`;
-          return;
-        }
-        const o = [k, (k + 1 + (k % 2)) % P.length, (k + 3) % P.length]
-          .filter((x, i, a) => a.indexOf(x) === i)
-          .sort((a, b) => ((a * 7 + k * 5) % 6) - ((b * 7 + k * 5) % 6));
-        box.innerHTML = `<p class="muted">${t('matchHint')} · ${n(k + 1)} ${t('of')} ${n(P.length)}</p><h2 class="q">${esc(c(P[k].a))}</h2><div class="opts">${o.map(i => `<button data-i="${i}">${esc(c(P[i].b))}</button>`).join('')}</div><p class="hint" id="fb" role="status"></p>`;
-        box.querySelectorAll('button').forEach(
-          b =>
-            (b.onclick = () => {
-              if (+b.dataset.i === k) {
-                b.classList.add('ok');
-                $('#fb', r).textContent = t('right');
-                box.querySelectorAll('button').forEach(x => (x.disabled = true));
-                setTimeout(() => {
-                  k++;
-                  if (box.isConnected) draw();
-                }, 900);
-              } else {
-                b.classList.add('no');
-                $('#fb', r).textContent = t('tryAgain');
-              }
-            }),
-        );
-      };
-      draw();
-    },
-  }),
-  daily_action: d => ({
-    html: `<h2 class="big">${t('actionToday')}</h2>${d.actions.length > 1 ? `<p class="muted">${t('actionHint')}</p>` : ''}<div class="opts">${d.actions.map(a => `<button aria-pressed="false">${esc(c(a))}</button>`).join('')}</div>`,
-    mount: r => {
-      const B = r.querySelectorAll('.opts button');
-      B.forEach(
-        b =>
-          (b.onclick = () => {
-            const on = !b.classList.contains('ok');
-            B.forEach(x => {
-              x.classList.remove('ok');
-              x.setAttribute('aria-pressed', false);
-            });
-            if (on) {
-              b.classList.add('ok');
-              b.setAttribute('aria-pressed', true);
-            }
-          }),
-      );
-    },
-  }),
-  order_steps: (d, l, all, items) =>
-    items.length < 3
-      ? null
-      : {
-          html: `<h2 class="big">${t('orderHint')}</h2><div class="opts" id="od">${items
-            .map((x, i) => [((i * 5 + 2) % items.length) * 10 + (i % 2), i])
-            .sort((a, b) => a[0] - b[0])
-            .map(([, i]) => `<button data-i="${i}">${esc(c(items[i].title || items[i].text))}</button>`)
-            .join('')}</div><p class="hint" id="fb" role="status"></p>`,
-          mount: r => {
-            let k = 0;
-            r.querySelectorAll('#od button').forEach(
-              b =>
-                (b.onclick = () => {
-                  if (+b.dataset.i === k) {
-                    k++;
-                    b.classList.add('ok');
-                    b.disabled = true;
-                    b.textContent = `${n(k)}. ${b.textContent}`;
-                    $('#fb', r).textContent = k === items.length ? t('matchDone') : t('right');
-                  } else $('#fb', r).textContent = t('tryAgain');
-                }),
-            );
-          },
-        },
-};
-ACT.next_position = (d, l, all, items) =>
-  items.length < 4
-    ? null
-    : {
-        html: '<div id="np"></div>',
-        mount: r => {
-          let k = 0;
-          const box = $('#np', r),
-            name = i => esc(c(items[i].title || items[i].text));
-          const draw = () => {
-            if (k >= items.length - 1) {
-              box.innerHTML = `<div class="fin">${badge('✓', 1)}<h2>${t('matchDone')}</h2></div>`;
-              return;
-            }
-            const wrong = (k + 3) % items.length,
-              o =
-                wrong === k + 1 || c(items[wrong].text) === c(items[k + 1].text)
-                  ? [k + 1]
-                  : k % 2
-                    ? [k + 1, wrong]
-                    : [wrong, k + 1];
-            box.innerHTML = `<h2 class="big">${t('whatNext')}</h2><p class="lead">${name(k)}</p><div class="opts">${o.map(i => `<button data-i="${i}">${name(i)}</button>`).join('')}</div><p class="hint" id="fb" role="status"></p>`;
-            box.querySelectorAll('button').forEach(
-              b =>
-                (b.onclick = () => {
-                  if (+b.dataset.i === k + 1) {
-                    b.classList.add('ok');
-                    k++;
-                    setTimeout(() => {
-                      if (box.isConnected) draw();
-                    }, 700);
-                  } else {
-                    b.classList.add('no');
-                    $('#fb', r).textContent = t('tryAgain');
-                  }
-                }),
-            );
-          };
-          draw();
-        },
-      };
-let LET = [];
-export const setLetters = x => (LET = x.filter(i => i.audio));
-ACT.listen_pick = (d, l) => {
-  const k = LET.findIndex(x => x.id.startsWith(l.id + '.'));
-  if (k < 0 || LET.length < 3) return null;
-  const o = [k, (k + 5) % LET.length, (k + 11) % LET.length].sort((a, b) => ((a * 7) % 11) - ((b * 7) % 11));
-  return {
-    html: `<h2 class="big">${t('listenPick')}</h2>${snd(LET[k].audio.file)}<div class="forms">${o.map(i => `<button data-i="${i}" lang="ar">${esc(LET[i].letter)}</button>`).join('')}</div><p class="hint" id="fb" role="status"></p>`,
-    mount: r => {
-      r.querySelectorAll('.forms button').forEach(
-        b =>
-          (b.onclick = () => {
-            const ok = +b.dataset.i === k;
-            b.classList.add(ok ? 'ok' : 'no');
-            $('#fb', r).textContent = t(ok ? 'right' : 'tryAgain');
-          }),
-      );
-      return bindPlay(r);
-    },
-  };
-};

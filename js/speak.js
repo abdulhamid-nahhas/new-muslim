@@ -26,7 +26,8 @@ const pieces = ({ lang, text }) => {
     .replace(/ﷺ/g, HONOUR[lang] || ' ')
     .replace(/[\[\]()«»“”"*]/g, ' ')
     .replace(/\s+/g, ' ')
-    .split(/(?<=[.!?؟۔।])\s/)
+    .replace(/([.!?؟۔।])\s/g, '$1\n')
+    .split('\n')
     .flatMap(s => (s.length <= MAX ? [s] : s.match(/.{1,180}(?:\s|$)|.{1,180}/g)))) {
     if (out.length && (out.at(-1) + s).length < MAX) out[out.length - 1] += ' ' + s;
     else out.push(s);

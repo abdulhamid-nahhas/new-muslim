@@ -1,0 +1,938 @@
+{
+ "about": "Corrections to data/content.json, applied by tools/build.py. \"from\" is the text the correction was made for: when the generated content changes, the build stops there so that a person looks again.",
+ "fixes": [
+  {
+   "id": "6.9.1",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "دعاء الاستفتاح",
+    "en": "Opening the prayer",
+    "ur": "دعائے استفتاح",
+    "bn": "নামাজ শুরুর দোয়া"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.2",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "دعاء استفتاح آخر",
+    "en": "Another opening supplication",
+    "ur": "ایک اور دعائے استفتاح",
+    "bn": "নামাজ শুরুর আরেকটি দোয়া"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.3",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "في الركوع",
+    "en": "While bowing (ruku)",
+    "ur": "رکوع میں",
+    "bn": "রুকুতে"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.4",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "عند الرفع من الركوع",
+    "en": "Rising from bowing",
+    "ur": "رکوع سے اٹھتے وقت",
+    "bn": "রুকু থেকে ওঠার সময়"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.5",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "بعد الرفع من الركوع",
+    "en": "Standing after bowing",
+    "ur": "رکوع سے اٹھنے کے بعد",
+    "bn": "রুকু থেকে ওঠার পর"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.6",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "في السجود",
+    "en": "While prostrating (sujud)",
+    "ur": "سجدے میں",
+    "bn": "সিজদায়"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.7",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "بين السجدتين",
+    "en": "Between the two prostrations",
+    "ur": "دو سجدوں کے درمیان",
+    "bn": "দুই সিজদার মাঝে"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.8",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التشهد",
+    "en": "The tashahhud, while sitting",
+    "ur": "تشہد",
+    "bn": "তাশাহহুদ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.9",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الصلاة على النبي ﷺ بعد التشهد",
+    "en": "Prayers upon the Prophet ﷺ, after the tashahhud",
+    "ur": "تشہد کے بعد نبی ﷺ پر درود",
+    "bn": "তাশাহহুদের পর নবী ﷺ-এর ওপর দরূদ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.10",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "قبل السلام",
+    "en": "Before the salam",
+    "ur": "سلام سے پہلے",
+    "bn": "সালামের আগে"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.11",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التسليم، يمينًا ثم يسارًا",
+    "en": "The salam, to the right then the left",
+    "ur": "سلام، دائیں پھر بائیں",
+    "bn": "সালাম, ডানে তারপর বামে"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.1",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الإخلاص والفلق والناس",
+    "en": "Al-Ikhlas, al-Falaq and an-Nas",
+    "ur": "سورۂ اخلاص، فلق اور ناس",
+    "bn": "সূরা ইখলাস, ফালাক ও নাস"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.3",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "دعاء الصباح",
+    "en": "Supplication for the morning",
+    "ur": "صبح کی دعا",
+    "bn": "সকালের দোয়া"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.4",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "سيد الاستغفار",
+    "en": "The best way of seeking forgiveness",
+    "ur": "سید الاستغفار",
+    "bn": "সাইয়্যিদুল ইস্তিগফার"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.5",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "ذكر للحفظ من الضرر",
+    "en": "For protection from harm",
+    "ur": "نقصان سے حفاظت کا ذکر",
+    "bn": "ক্ষতি থেকে হেফাজতের যিকির"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.6",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "سؤال العافية",
+    "en": "Asking for well-being",
+    "ur": "عافیت کی دعا",
+    "bn": "নিরাপত্তা ও সুস্থতার দোয়া"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.7",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الاستعاذة من شر النفس والشيطان",
+    "en": "Refuge from the evil of the self and the devil",
+    "ur": "نفس اور شیطان کے شر سے پناہ",
+    "bn": "নফস ও শয়তানের অনিষ্ট থেকে আশ্রয়"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.8",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التسبيح مئة مرة",
+    "en": "Glorifying Allah one hundred times",
+    "ur": "سو مرتبہ تسبیح",
+    "bn": "একশ বার তাসবীহ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.1.9",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "تسبيح جامع",
+    "en": "A comprehensive glorification",
+    "ur": "ایک جامع تسبیح",
+    "bn": "একটি ব্যাপক অর্থবহ তাসবীহ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.1",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الإخلاص والفلق والناس",
+    "en": "Al-Ikhlas, al-Falaq and an-Nas",
+    "ur": "سورۂ اخلاص، فلق اور ناس",
+    "bn": "সূরা ইখলাস, ফালাক ও নাস"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.4",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "سيد الاستغفار",
+    "en": "The best way of seeking forgiveness",
+    "ur": "سید الاستغفار",
+    "bn": "সাইয়্যিদুল ইস্তিগফার"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.5",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "ذكر للحفظ من الضرر",
+    "en": "For protection from harm",
+    "ur": "نقصان سے حفاظت کا ذکر",
+    "bn": "ক্ষতি থেকে হেফাজতের যিকির"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.6",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "سؤال العافية",
+    "en": "Asking for well-being",
+    "ur": "عافیت کی دعا",
+    "bn": "নিরাপত্তা ও সুস্থতার দোয়া"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.7",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الاستعاذة من شر النفس والشيطان",
+    "en": "Refuge from the evil of the self and the devil",
+    "ur": "نفس اور شیطان کے شر سے پناہ",
+    "bn": "নফস ও শয়তানের অনিষ্ট থেকে আশ্রয়"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.8",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التسبيح مئة مرة",
+    "en": "Glorifying Allah one hundred times",
+    "ur": "سو مرتبہ تسبیح",
+    "bn": "একশ বার তাসবীহ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.2.9",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الاستعاذة بكلمات الله التامات",
+    "en": "Refuge in the perfect words of Allah",
+    "ur": "اللہ کے کامل کلمات کی پناہ",
+    "bn": "আল্লাহর পরিপূর্ণ বাণীর আশ্রয়"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.1",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الاستغفار بعد السلام",
+    "en": "Seeking forgiveness after the salam",
+    "ur": "سلام کے بعد استغفار",
+    "bn": "সালামের পর ইস্তিগফার"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.2",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "بعد الاستغفار",
+    "en": "After seeking forgiveness",
+    "ur": "استغفار کے بعد",
+    "bn": "ইস্তিগফারের পর"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.3",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التهليل بعد الصلاة",
+    "en": "Declaring the oneness of Allah after the prayer",
+    "ur": "نماز کے بعد تہلیل",
+    "bn": "নামাজের পর তাহলীল"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.4",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "تهليل آخر بعد الصلاة",
+    "en": "Another declaration of the oneness of Allah",
+    "ur": "نماز کے بعد ایک اور تہلیل",
+    "bn": "নামাজের পর আরেকটি তাহলীল"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.5",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التسبيح",
+    "en": "Glorifying Allah",
+    "ur": "تسبیح",
+    "bn": "তাসবীহ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.6",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التحميد",
+    "en": "Praising Allah",
+    "ur": "تحمید",
+    "bn": "তাহমীদ"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.7",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "التكبير",
+    "en": "Declaring the greatness of Allah",
+    "ur": "تکبیر",
+    "bn": "তাকবীর"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.8",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "تمام المئة",
+    "en": "Completing one hundred",
+    "ur": "سو کی تکمیل",
+    "bn": "একশ পূর্ণ করতে"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.9",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "آية الكرسي",
+    "en": "Ayat al-Kursi",
+    "ur": "آیت الکرسی",
+    "bn": "আয়াতুল কুরসী"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.10",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "الإخلاص والفلق والناس",
+    "en": "Al-Ikhlas, al-Falaq and an-Nas",
+    "ur": "سورۂ اخلاص، فلق اور ناس",
+    "bn": "সূরা ইখলাস, ফালাক ও নাস"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "9.3.11",
+   "path": "title",
+   "from": null,
+   "to": {
+    "ar": "طلب العون على العبادة",
+    "en": "Asking for help in worship",
+    "ur": "عبادت پر مدد کی دعا",
+    "bn": "ইবাদতে সাহায্যের দোয়া"
+   },
+   "why": "the page did not say which dhikr this is or when it is said"
+  },
+  {
+   "id": "6.9.10",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhumma innī aʿūdhu bika min ʿadhābi l-qabr, wa min ʿadhābi n-nār, wa min fitnati l-maḥyā wa l-mamāt, wa min fitnati l-masīḥi d-dajjāl",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.1.3",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūtu, wa ilayka n-nushūr",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.1.4",
+   "path": "recite.0.meaning.en",
+   "from": "O Allah, You are my Lord. You created me, and I am Your slave. I will remain faithful to Your covenant and promise as much as possible. I seek refuge with You from the evil of what I have done. I acknowledge Your favor upon me, and I admit my sin. So, forgive me. Indeed, none can forgive sins but You",
+   "to": "O Allah, You are my Lord; there is no god but You. You created me, and I am Your slave. I will remain faithful to Your covenant and promise as much as possible. I seek refuge with You from the evil of what I have done. I acknowledge Your favor upon me, and I admit my sin. So, forgive me. Indeed, none can forgive sins but You",
+   "why": "the published English leaves out these words of the Arabic",
+   "source": "https://hadeethenc.com/ar/browse/hadith/5503"
+  },
+  {
+   "id": "9.1.5",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Bismi llāhi lladhī lā yaḍurru maʿa smihi shayʾun fi l-arḍi wa lā fi s-samāʾ, wa huwa s-samīʿu l-ʿalīm",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.1.5",
+   "path": "recite.0.ar",
+   "from": "بِسْمِ اللَّهِ الذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ العَلِيمُ",
+   "to": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ العَلِيمُ",
+   "why": "missing shadda",
+   "source": "https://hadeethenc.com/ar/browse/hadith/6093"
+  },
+  {
+   "id": "9.1.6",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhumma innī asʾaluka l-ʿāfiyata fi d-dunyā wa l-ākhirah, Allāhumma innī asʾaluka l-ʿafwa wa l-ʿāfiyata fī dīnī wa dunyāya wa ahlī wa mālī, Allāhumma stur ʿawratī wa āmin rawʿātī, Allāhumma ḥfaẓnī min bayni yadayya, wa min khalfī, wa ʿan yamīnī, wa ʿan shimālī, wa min fawqī, wa aʿūdhu bi-ʿaẓamatika an ughtāla min taḥtī",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.1.6",
+   "path": "recite.0.ar",
+   "from": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَتِي -أَو: عَوْرَاتِي- وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+   "to": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+   "why": "the narrator's doubt is not part of the supplication; the first wording is kept and the evidence still shows both",
+   "source": "https://hadeethenc.com/ar/browse/hadith/5485"
+  },
+  {
+   "id": "9.1.6",
+   "path": "recite.0.meaning",
+   "from": null,
+   "to": {
+    "en": "O Allah, I ask You for well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family, and my wealth. O Allah, conceal my imperfection and secure my fears. O Allah, protect me from before me, from behind me, from my right, from my left, and from above me, and I seek refuge with Your greatness from being suddenly killed from beneath me",
+    "ur": "اے اللہ! میں تجھ سے دنیا و آخرت کی عافیت طلب کرتا ہوں۔ اے اللہ! میں تجھ سے اپنے دین و دنیا، اہل و عیال اور مال میں عافیت طلب کرتا ہوں۔ اے اللہ! میری شرم گاہ کی ستر پوشی فرما، مجھے خوف و خطرات سے مامون و محفوظ رکھ۔ اے اللہ! میری حفاظت فرما آگے سے، پیچھے سے، دائیں سے، بائیں سے اور اوپر سے۔ میں تیری عظمت کی پناہ چاہتا ہوں اس بات سے کہ میں اچانک اپنے نیچے سے اچک لیا جاؤں۔",
+    "bn": "হে আল্লাহ! আমি আপনার নিকট দুনিয়া ও আখিরাতে নিরাপত্তা চাই। হে আল্লাহ! আমি আপনার নিকট ক্ষমা এবং আমার দ্বীন, দুনিয়া, পরিবার ও সম্পদের নিরাপত্তা চাই। হে আল্লাহ! আপনি আমার দোষত্রুটিগুলো ঢেকে রাখুন এবং ভীতিপ্রদ বিষয়সমূহ থেকে আমাকে নিরাপদ রাখুন। হে আল্লাহ! আপনি আমাকে হেফাযাত করুন আমার সম্মুখ থেকে, আমার পিছন দিক থেকে, আমার ডান দিক থেকে, আমার বাম দিক থেকে এবং আমার উপর দিক থেকে। হে আল্লাহ! আমি আপনার মর্যাদার ওয়াসিলায় মাটিতে ধসে যাওয়া থেকে আপনার কাছে আশ্রয় চাইছি।"
+   },
+   "why": "translation was missing",
+   "source": "https://hadeethenc.com/ar/browse/hadith/5485"
+  },
+  {
+   "id": "9.1.7",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhumma fāṭira s-samāwāti wa l-arḍ, ʿālima l-ghaybi wa sh-shahādah, rabba kulli shayʾin wa malīkah, ashhadu an lā ilāha illā ant, aʿūdhu bika min sharri nafsī wa sharri sh-shayṭāni wa shirkih, wa an aqtarifa ʿalā nafsī sūʾan aw ajurrahu ilā muslim",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.1.7",
+   "path": "recite.0.ar",
+   "from": "اللهم فاطِرَ السماوات والأرض عالم الغيبِ والشهادة، ربَّ كُلِّ شَيءٍ ومَلِيكَه، أَشْهد أن لا إله إلا أنت، أعوذ بك من شرِّ نفسي وشرِّ الشيطان وشِرْكِهِ وأن أقترف على نفسي سوءًا أو أجرُّه إلى مسلم",
+   "to": "اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+   "why": "same words with full vowel marks",
+   "source": "https://sunnah.com/abudawud:5067, https://sunnah.com/tirmidhi:3529"
+  },
+  {
+   "id": "9.1.9",
+   "path": "recite.0.translit",
+   "from": "Subhānallāh wa bihamdih, ‘adada khalqih, wa rida nafsih, a zinata ‘arshih, wa midāda kalimātih",
+   "to": "Subhānallāh wa bihamdih, ‘adada khalqih, wa rida nafsih, wa zinata ‘arshih, wa midāda kalimātih",
+   "why": "a letter was missing; the Arabic has wa"
+  },
+  {
+   "id": "9.2.4",
+   "path": "recite.0.meaning.en",
+   "from": "O Allah, You are my Lord. You created me, and I am Your slave. I will remain faithful to Your covenant and promise as much as possible. I seek refuge with You from the evil of what I have done. I acknowledge Your favor upon me, and I admit my sin. So, forgive me. Indeed, none can forgive sins but You",
+   "to": "O Allah, You are my Lord; there is no god but You. You created me, and I am Your slave. I will remain faithful to Your covenant and promise as much as possible. I seek refuge with You from the evil of what I have done. I acknowledge Your favor upon me, and I admit my sin. So, forgive me. Indeed, none can forgive sins but You",
+   "why": "the published English leaves out these words of the Arabic",
+   "source": "https://hadeethenc.com/ar/browse/hadith/5503"
+  },
+  {
+   "id": "9.2.5",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Bismi llāhi lladhī lā yaḍurru maʿa smihi shayʾun fi l-arḍi wa lā fi s-samāʾ, wa huwa s-samīʿu l-ʿalīm",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.2.5",
+   "path": "recite.0.ar",
+   "from": "بِسْمِ اللَّهِ الذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ العَلِيمُ",
+   "to": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ العَلِيمُ",
+   "why": "missing shadda",
+   "source": "https://hadeethenc.com/ar/browse/hadith/6093"
+  },
+  {
+   "id": "9.2.6",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhumma innī asʾaluka l-ʿāfiyata fi d-dunyā wa l-ākhirah, Allāhumma innī asʾaluka l-ʿafwa wa l-ʿāfiyata fī dīnī wa dunyāya wa ahlī wa mālī, Allāhumma stur ʿawratī wa āmin rawʿātī, Allāhumma ḥfaẓnī min bayni yadayya, wa min khalfī, wa ʿan yamīnī, wa ʿan shimālī, wa min fawqī, wa aʿūdhu bi-ʿaẓamatika an ughtāla min taḥtī",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.2.6",
+   "path": "recite.0.ar",
+   "from": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَتِي -أَو: عَوْرَاتِي- وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+   "to": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+   "why": "the narrator's doubt is not part of the supplication; the first wording is kept and the evidence still shows both",
+   "source": "https://hadeethenc.com/ar/browse/hadith/5485"
+  },
+  {
+   "id": "9.2.6",
+   "path": "recite.0.meaning",
+   "from": null,
+   "to": {
+    "en": "O Allah, I ask You for well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family, and my wealth. O Allah, conceal my imperfection and secure my fears. O Allah, protect me from before me, from behind me, from my right, from my left, and from above me, and I seek refuge with Your greatness from being suddenly killed from beneath me",
+    "ur": "اے اللہ! میں تجھ سے دنیا و آخرت کی عافیت طلب کرتا ہوں۔ اے اللہ! میں تجھ سے اپنے دین و دنیا، اہل و عیال اور مال میں عافیت طلب کرتا ہوں۔ اے اللہ! میری شرم گاہ کی ستر پوشی فرما، مجھے خوف و خطرات سے مامون و محفوظ رکھ۔ اے اللہ! میری حفاظت فرما آگے سے، پیچھے سے، دائیں سے، بائیں سے اور اوپر سے۔ میں تیری عظمت کی پناہ چاہتا ہوں اس بات سے کہ میں اچانک اپنے نیچے سے اچک لیا جاؤں۔",
+    "bn": "হে আল্লাহ! আমি আপনার নিকট দুনিয়া ও আখিরাতে নিরাপত্তা চাই। হে আল্লাহ! আমি আপনার নিকট ক্ষমা এবং আমার দ্বীন, দুনিয়া, পরিবার ও সম্পদের নিরাপত্তা চাই। হে আল্লাহ! আপনি আমার দোষত্রুটিগুলো ঢেকে রাখুন এবং ভীতিপ্রদ বিষয়সমূহ থেকে আমাকে নিরাপদ রাখুন। হে আল্লাহ! আপনি আমাকে হেফাযাত করুন আমার সম্মুখ থেকে, আমার পিছন দিক থেকে, আমার ডান দিক থেকে, আমার বাম দিক থেকে এবং আমার উপর দিক থেকে। হে আল্লাহ! আমি আপনার মর্যাদার ওয়াসিলায় মাটিতে ধসে যাওয়া থেকে আপনার কাছে আশ্রয় চাইছি।"
+   },
+   "why": "translation was missing",
+   "source": "https://hadeethenc.com/ar/browse/hadith/5485"
+  },
+  {
+   "id": "9.2.7",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhumma fāṭira s-samāwāti wa l-arḍ, ʿālima l-ghaybi wa sh-shahādah, rabba kulli shayʾin wa malīkah, ashhadu an lā ilāha illā ant, aʿūdhu bika min sharri nafsī wa sharri sh-shayṭāni wa shirkih, wa an aqtarifa ʿalā nafsī sūʾan aw ajurrahu ilā muslim",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.2.7",
+   "path": "recite.0.ar",
+   "from": "اللهم فاطِرَ السماوات والأرض عالم الغيبِ والشهادة، ربَّ كُلِّ شَيءٍ ومَلِيكَه، أَشْهد أن لا إله إلا أنت، أعوذ بك من شرِّ نفسي وشرِّ الشيطان وشِرْكِهِ وأن أقترف على نفسي سوءًا أو أجرُّه إلى مسلم",
+   "to": "اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+   "why": "same words with full vowel marks",
+   "source": "https://sunnah.com/abudawud:5067, https://sunnah.com/tirmidhi:3529"
+  },
+  {
+   "id": "9.2.9",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Aʿūdhu bi-kalimāti llāhi t-tāmmāti min sharri mā khalaq",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.2.9",
+   "path": "recite.0.meaning",
+   "from": null,
+   "to": {
+    "en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+    "ur": "میں اللہ کے کامل کلمات کی پناہ مانگتا ہوں اس کی مخلوق کے شر سے۔",
+    "bn": "আমি আল্লাহর পরিপূর্ণ বাণীসমূহের আশ্রয় চাই, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে।"
+   },
+   "why": "translation was missing",
+   "source": "this site's own translation"
+  },
+  {
+   "id": "9.3.2",
+   "path": "recite.0.translit",
+   "from": "Allahumma anta as-salām wa minka as-salām, tabārakta yadha al-jalāl wa al-ikrām",
+   "to": "Allahumma anta as-salām wa minka as-salām, tabārakta dhā l-jalāl wa al-ikrām",
+   "why": "did not match the Arabic"
+  },
+  {
+   "id": "9.3.3",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Lā ilāha illā llāhu waḥdahu lā sharīka lah, lahu l-mulku wa lahu l-ḥamdu wa huwa ʿalā kulli shayʾin qadīr, Allāhumma lā māniʿa limā aʿṭayt, wa lā muʿṭiya limā manaʿt, wa lā yanfaʿu dha l-jaddi minka l-jadd",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.3.4",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Lā ilāha illā llāhu waḥdahu lā sharīka lah, lahu l-mulku wa lahu l-ḥamdu wa huwa ʿalā kulli shayʾin qadīr, lā ḥawla wa lā quwwata illā bi-llāh, lā ilāha illā llāh, wa lā naʿbudu illā iyyāh, lahu n-niʿmatu wa lahu l-faḍl, wa lahu th-thanāʾu l-ḥasan, lā ilāha illā llāhu mukhliṣīna lahu d-dīna wa law kariha l-kāfirūn",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.3.9",
+   "path": "recite.0.translit",
+   "from": null,
+   "to": "Allāhu lā ilāha illā huwa l-ḥayyu l-qayyūm, lā taʾkhudhuhu sinatun wa lā nawm, lahu mā fi s-samāwāti wa mā fi l-arḍ, man dha lladhī yashfaʿu ʿindahu illā bi-idhnih, yaʿlamu mā bayna aydīhim wa mā khalfahum, wa lā yuḥīṭūna bi-shayʾin min ʿilmihi illā bimā shāʾ, wasiʿa kursiyyuhu s-samāwāti wa l-arḍ, wa lā yaʾūduhu ḥifẓuhumā, wa huwa l-ʿaliyyu l-ʿaẓīm",
+   "why": "transliteration was missing",
+   "source": "written for this site"
+  },
+  {
+   "id": "9.3.9",
+   "path": "recite.0.meaning",
+   "from": null,
+   "to": {
+    "en": {
+     "text": "Allah: none has the right to be worshiped except Him, the Ever-Living[1], All-Sustaining[2]. Neither drowsiness nor sleep overtakes Him[3]. To Him belongs all that is in the heavens and all that is on earth. Who is there that can intercede with Him except with His permission? He knows what was before them and what will be after them[4], while they encompass nothing of His knowledge, except what He wills. His Kursī [i.e., footstool][5] extends over the heavens and earth, and the safeguarding of both does not weary Him, for He is the Most High[6], the Most Great[7].[8]",
+     "footnotes": "[1] Whose life is perfect, complete, and eternal, without beginning or end.\n [2] Dependent on none for His existence while being the sustainer of all created beings.\n [3] Dozing off and falling asleep are natural to all creation, which is inherently frail, whereas Allah is free from them by virtue of His perfect life and sustaining power.\n [4] Allah’s knowledge encompasses every aspect of His creations in the past, present and future.\n [5] Chair or footstool. It is not to be confused with al-‘Arsh (the Throne), which is far higher and greater than al-Kursī.\n [6] Above all of His creations and superior to them in essence, rank, and position.\n [7] Whose greatness is unlimited, beyond description or imagination.\n [8] This verse is known as Āyat al-Kursī, lit. The verse of the Footstool. It is the greatest verse in the Qur’an."
+    },
+    "ur": {
+     "text": "اللہ تعالیٰ ہی معبود برحق ہے جس کے سوا کوئی معبود نہیں جو زنده اور سب کا تھامنے واﻻ ہے، جسے نہ اونگھ آئے نہ نیند، اس کی ملکیت میں زمین اور آسمانوں کی تمام چیزیں ہیں۔ کون ہے جو اس کی اجازت کے بغیر اس کے سامنے شفاعت کرسکے، وه جانتا ہے جو ان کے سامنے ہے اور جو ان کے پیچھے ہے اور وه اس کے علم میں سے کسی چیز کا احاطہ نہیں کرسکتے مگر جتنا وه چاہے[1] ، اس کی کرسی کی وسعت[2] نے زمین و آسمان کو گھیر رکھا ہے اور اللہ تعالیٰ ان کی حفاﻇت سے نہ تھکتا اور نہ اکتاتا ہے، وه تو بہت بلند اور بہت بڑا ہے۔",
+     "footnotes": "[1] یہ آیت الکرسی ہے جس کی بڑی فضیلت صحیح احادیث سے ثابت ہے مثلاً یہ آیت قرآن کی اعظم آیت ہے۔ اس کے پڑھنے سے رات کو شیطان سے تحفظ رہتا ہے۔ ہر فرض نماز کے بعد پڑھنے کی بڑی فضیلت ہے وغیرہ (ابن کثیر) یہ اللہ تعالیٰ کی صفات جلال، اس کی علو شان اور اس کی قدرت وعظمت پر مبنی نہایت جامع آیت ہے۔\n[2] كُرْسِيٌّ سے بعض نے مَوْضِعُ قَدَمَيْنِ (قدم رکھنے کی جگہ)، بعض نے علم،بعض نے قدرت وعظمت، بعض نے بادشاہی اور بعض نے عرش مراد لیا ہے۔ لیکن صفات باری تعالیٰ کے بارے میں محدثین اور سلف کا یہ مسلک ہے کہ اللہ تعالیٰ کی جو صفات جس طرح قرآن وحدیث میں بیان ہوئی ہیں، ان کی بغیر تاویل اور کیفیت بیان کئے، ان پر ایمان رکھا جائے۔ اس لئے یہی ایمان رکھنا چاہیے کہ یہ فی الواقع کرسی ہے جو عرش سے الگ ہے۔ اس کی کیفیت کیا ہے، اس پر وہ کس طرح بیٹھتا ہے؟ اس کو ہم بیان نہیں کرسکتے کیونکہ اس کی حقیقت سے ہم بےخبر ہیں۔"
+    },
+    "bn": {
+     "text": "আল্লাহ, তিনি ছাড়া কোনো সত্য ইলাহ নেই। তিনি চিরঞ্জীব, সর্বসত্তার রক্ষণাবেক্ষণকারী, ধারক[১]। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না, নিদ্রাও না। আসমানসমূহে যা রয়েছে ও জমিনে যা রয়েছে, সবই তাঁর । এমন কে আছে , যে তাঁর অনুমতি ব্যতীত তাঁর কাছে সুপারিশ করতে পারে ? তাদের সামনে ও পেছনে যা কিছু আছে, তিনি তা সবই জানেন। আর তিনি যা ইচ্ছে করেন তা ছাড়া তারা তাঁর জ্ঞানের কোনো কিছুকেই আয়ত্ত করতে পারে না। তাঁর ‘কুরসী’[২] আসমানসমূহ ও জমিনকে পরিব্যাপ্ত করে আছে। আর এ দুটোর রক্ষণাবেক্ষণ তাঁকে ক্লান্ত-পরিশ্রান্ত করে না। আর তিনি সুউচ্চ সুমহান।",
+     "footnotes": "[১] যিনি অনাদি ও অনন্তকালব্যাপী বিরাজমান। অর্থাৎ তিনি নিজে সর্বদা বিদ্যমান, এবং অন্যকেও বিদ্যমান রাখেন ও নিয়ন্ত্রণ করেন। \n[২] কুরসী তথা রবের দুপা রাখার জায়গা। তবে পা রাখার ধরন আল্লাহ ব্যতীত সৃষ্টিকুলের কেউ তা জানেন না।"
+    }
+   },
+   "why": "translation was missing",
+   "source": "https://quranenc.com/en/browse/english_rwwad/2/255"
+  },
+  {
+   "id": "5.10.1",
+   "path": "text.ar",
+   "from": "تقليم الأظفار: قصّها كلما طالت، ونظّف ما تحتها.",
+   "to": "تقليم الأظفار: قصّيها كلما طالت، ونظّفي ما تحتها.",
+   "why": "this lesson speaks to women"
+  },
+  {
+   "id": "5.10.3",
+   "path": "text.ar",
+   "from": "شعر العانة: يُزال بالحلق أو بأي طريقة آمنة. افعل ذلك بنفسك وفي خلوة.",
+   "to": "شعر العانة: يُزال بالحلق أو بأي طريقة آمنة. افعلي ذلك بنفسكِ وفي خلوة.",
+   "why": "this lesson speaks to women"
+  },
+  {
+   "id": "5.10.4",
+   "path": "text.ar",
+   "from": "كم مرة؟ كلما احتجت، ولا تتركها أكثر من أربعين ليلة.",
+   "to": "كم مرة؟ كلما احتجتِ، ولا تتركيها أكثر من أربعين ليلة.",
+   "why": "this lesson speaks to women"
+  },
+  {
+   "id": "5.10.5",
+   "path": "text.ar",
+   "from": "للسلامة: استعمل شفرة نظيفة خاصة بك، ولا تشارك أدواتك، وتمهّل، ثم رطّب الجلد بمرطب خالٍ من العطر.",
+   "to": "للسلامة: استعملي شفرة نظيفة خاصة بكِ، ولا تشاركي أدواتكِ، وتمهّلي، ثم رطّبي الجلد بمرطب خالٍ من العطر.",
+   "why": "this lesson speaks to women"
+  },
+  {
+   "id": "2.3.2",
+   "path": "text.ar",
+   "from": "لكل صلاة وقت محدد يبينه لك التطبيق حسب منطقتك.",
+   "to": "لكل صلاة وقت محدد يبينه لك الموقع حسب منطقتك.",
+   "why": "the other languages say the site"
+  },
+  {
+   "id": "2.3.2",
+   "path": "text.en",
+   "from": "Each prayer has a set time, which the app shows for your area.",
+   "to": "Each prayer has a set time, which the site shows for your area.",
+   "why": "the other languages say the site"
+  },
+  {
+   "id": "6.2",
+   "path": "summary.ar",
+   "from": "تتغير المواقيت كل يوم حسب مكانك، والتطبيق يحسبها لك.",
+   "to": "تتغير المواقيت كل يوم حسب مكانك، والموقع يحسبها لك.",
+   "why": "the other languages say the site"
+  },
+  {
+   "id": "6.2",
+   "path": "summary.en",
+   "from": "Times change daily with your location; the app works them out for you.",
+   "to": "Times change daily with your location; the site works them out for you.",
+   "why": "the other languages say the site"
+  },
+  {
+   "id": "5.2.1",
+   "path": "recite.0.meaning.en",
+   "from": "O Allah, I seek refuge in You from evil and evil beings.",
+   "to": "O Allah, I seek refuge in You from male and female devils.",
+   "why": "the meaning now agrees with the Urdu and Bengali"
+  },
+  {
+   "id": "5.9",
+   "path": "summary.en",
+   "from": "Simple habits of cleanliness that belong to our natural way.",
+   "to": "Simple habits of cleanliness that Allah loves and that belong to our natural way.",
+   "why": "words left out of the English"
+  },
+  {
+   "id": "5.10",
+   "path": "summary.en",
+   "from": "Simple habits of cleanliness that belong to our natural way.",
+   "to": "Simple habits of cleanliness that Allah loves and that belong to our natural way.",
+   "why": "words left out of the English"
+  },
+  {
+   "id": "10.1",
+   "path": "summary.en",
+   "from": "One hadith that gathers the whole religion.",
+   "to": "One hadith that gathers the whole religion: Islam is outward deeds, faith is belief in the heart, and ihsan is to worship Allah aware that He sees you.",
+   "why": "the English was shorter than the Arabic"
+  },
+  {
+   "id": "10.1",
+   "path": "items.0.evidence.0.explanation.en",
+   "from": "One hadith that gathers the whole religion.",
+   "to": "One hadith that gathers the whole religion: Islam is outward deeds, faith is belief in the heart, and ihsan is to worship Allah aware that He sees you.",
+   "why": "the English was shorter than the Arabic"
+  },
+  {
+   "id": "10.9",
+   "path": "summary.en",
+   "from": "This is how the Prophet ﷺ taught us to deal with people.",
+   "to": "This is how the Prophet ﷺ told us to deal with people: with ease and good news.",
+   "why": "the English was shorter than the Arabic"
+  },
+  {
+   "id": "10.9",
+   "path": "items.0.evidence.0.explanation.en",
+   "from": "This is how the Prophet ﷺ taught us to deal with people.",
+   "to": "This is how the Prophet ﷺ told us to deal with people: with ease and good news.",
+   "why": "the English was shorter than the Arabic"
+  },
+  {
+   "id": "10.23",
+   "path": "summary.en",
+   "from": "Islam increases your kindness to your parents, even if they are not Muslim.",
+   "to": "Islam increases your kindness to your parents, even if they are not Muslim, so be good company to them.",
+   "why": "the English was shorter than the Arabic"
+  },
+  {
+   "id": "10.23",
+   "path": "items.0.evidence.0.explanation.en",
+   "from": "Islam increases your kindness to your parents, even if they are not Muslim.",
+   "to": "Islam increases your kindness to your parents, even if they are not Muslim, so be good company to them.",
+   "why": "the English was shorter than the Arabic"
+  },
+  {
+   "id": "5.3",
+   "path": "note.ur",
+   "from": null,
+   "to": "ایک بار دھونا کافی ہے، اور تین بار زیادہ کامل ہے (بخاری 157 اور 159)۔ جسے شک ہو کہ وضو ٹوٹا یا نہیں، اس کا وضو باقی ہے۔",
+   "why": "translation was missing",
+   "source": "this site's own translation"
+  },
+  {
+   "id": "5.3",
+   "path": "note.bn",
+   "from": null,
+   "to": "একবার ধোয়াই যথেষ্ট, তিনবার ধোয়া অধিক পূর্ণাঙ্গ (বুখারী 157 ও 159)। ওযু ভেঙেছে কি না সন্দেহ হলে আপনার ওযু বহাল আছে।",
+   "why": "translation was missing",
+   "source": "this site's own translation"
+  },
+  {
+   "id": "6.6",
+   "path": "note.ur",
+   "from": null,
+   "to": "اگر ابھی سورۂ فاتحہ یاد نہیں ہوئی تو یہ کہیں: سبحان اللہ، والحمد للہ، ولا الٰہ الا اللہ، واللہ اکبر، ولا حول ولا قوۃ الا باللہ، اور اسے سیکھتے رہیں۔",
+   "why": "translation was missing",
+   "source": "this site's own translation"
+  },
+  {
+   "id": "6.6",
+   "path": "note.bn",
+   "from": null,
+   "to": "সূরা ফাতিহা এখনো মুখস্থ না হলে বলুন: সুবহানাল্লাহ, আলহামদু লিল্লাহ, লা ইলাহা ইল্লাল্লাহ, আল্লাহু আকবার, লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ, আর ফাতিহা শিখতে থাকুন।",
+   "why": "translation was missing",
+   "source": "this site's own translation"
+  },
+  {
+   "id": "6.6",
+   "path": "note.recite.meaning",
+   "from": null,
+   "to": {
+    "en": "Glory be to Allah, praise be to Allah, there is no god but Allah, Allah is the Greatest, and there is no power or strength except with Allah.",
+    "ur": "اللہ پاک ہے، سب تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبودِ برحق نہیں، اللہ سب سے بڑا ہے، اور نیکی کی طاقت اور برائی سے بچنے کی قوت صرف اللہ ہی سے ہے۔",
+    "bn": "আল্লাহ পবিত্র, সব প্রশংসা আল্লাহর, আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই, আল্লাহ সবচেয়ে মহান, আর আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।"
+   },
+   "why": "the shape the pages read; Urdu and Bengali were missing",
+   "source": "this site's own translation"
+  },
+  {
+   "id": "6.6",
+   "path": "note.recite.translit",
+   "from": "Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar, wa la hawla wa la quwwata illa billah",
+   "to": "Subḥāna llāh, wa l-ḥamdu li-llāh, wa lā ilāha illā llāh, wa llāhu akbar, wa lā ḥawla wa lā quwwata illā bi-llāh",
+   "why": "same letters as the rest of the site"
+  }
+ ],
+ "translations": {
+  "why": "these hadiths had no translation on the site",
+  "source": "this site's own translation",
+  "byUrl": {
+   "https://sunnah.com/muslim:612e": {
+    "en": "The time of the Fajr prayer lasts until the first edge of the sun rises. The time of the Dhuhr prayer is when the sun has declined from the middle of the sky, until Asr comes. The time of the Asr prayer lasts until the sun turns yellow and its first edge sets. The time of the Maghrib prayer is when the sun has set, until the twilight disappears. The time of the Isha prayer is until the middle of the night.",
+    "ur": "نمازِ فجر کا وقت اس وقت تک ہے جب تک سورج کا پہلا کنارہ نہ نکلے۔ نمازِ ظہر کا وقت سورج کے آسمان کے بیچ سے ڈھلنے سے لے کر عصر آنے تک ہے۔ نمازِ عصر کا وقت اس وقت تک ہے جب تک سورج زرد نہ ہو جائے اور اس کا پہلا کنارہ نہ ڈوبے۔ نمازِ مغرب کا وقت سورج غروب ہونے سے لے کر شفق غائب ہونے تک ہے۔ اور نمازِ عشاء کا وقت آدھی رات تک ہے۔",
+    "bn": "ফজরের নামাজের সময় সূর্যের প্রথম প্রান্ত উদিত না হওয়া পর্যন্ত। যোহরের সময় সূর্য আকাশের মধ্যভাগ থেকে ঢলে পড়ার পর থেকে আসর না আসা পর্যন্ত। আসরের সময় সূর্য হলুদ না হওয়া এবং তার প্রথম প্রান্ত অস্ত না যাওয়া পর্যন্ত। মাগরিবের সময় সূর্য ডুবে যাওয়ার পর থেকে শফক (গোধূলির আভা) মিলিয়ে না যাওয়া পর্যন্ত। আর এশার সময় মধ্যরাত পর্যন্ত।"
+   },
+   "https://sunnah.com/abudawud:832": {
+    "en": "A man said: I cannot learn anything of the Quran, so teach me what is enough for me in place of it. He said: \"Say: Glory be to Allah, praise be to Allah, there is no god but Allah, Allah is the Greatest, and there is no power or strength except with Allah.\"",
+    "ur": "ایک شخص نے کہا: میں قرآن میں سے کچھ یاد نہیں کر سکتا، اس لیے مجھے وہ سکھا دیجیے جو اس کی جگہ میرے لیے کافی ہو۔ آپ نے فرمایا: ”کہو: سبحان اللہ، والحمد للہ، ولا الٰہ الا اللہ، واللہ اکبر، ولا حول ولا قوۃ الا باللہ۔“",
+    "bn": "এক ব্যক্তি বললেন: আমি কুরআনের কিছুই মুখস্থ করতে পারি না, তাই আমাকে এমন কিছু শেখান যা এর পরিবর্তে আমার জন্য যথেষ্ট হবে। তিনি বললেন: “বলো: সুবহানাল্লাহ, ওয়াল হামদু লিল্লাহ, ওয়া লা ইলাহা ইল্লাল্লাহ, ওয়াল্লাহু আকবার, ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ।”"
+   },
+   "https://hadeethenc.com/ar/browse/hadith/66086": {
+    "en": "\"Whoever says three times in the evening: I seek refuge in the perfect words of Allah from the evil of what He has created, no venomous sting will harm him that night.\"",
+    "ur": "”جو شخص شام کو تین مرتبہ کہے: میں اللہ کے کامل کلمات کی پناہ مانگتا ہوں اس کی مخلوق کے شر سے، اسے اس رات کسی زہریلے جانور کا ڈنک نقصان نہیں پہنچائے گا۔“",
+    "bn": "“যে ব্যক্তি সন্ধ্যায় তিনবার বলবে: আমি আল্লাহর পরিপূর্ণ বাণীসমূহের আশ্রয় চাই, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে, সেই রাতে কোনো বিষাক্ত দংশন তার ক্ষতি করবে না।”"
+   },
+   "https://hadeethenc.com/ar/browse/hadith/65103": {
+    "en": "Uqbah ibn Amir said: The Messenger of Allah ﷺ told me to recite the Mu'awwidhat (the surahs of seeking refuge) after every prayer. In at-Tirmidhi's wording: the Messenger of Allah ﷺ told me to recite the two Mu'awwidhat (al-Falaq and an-Nas) after every prayer.",
+    "ur": "عقبہ بن عامر کہتے ہیں: رسول اللہ ﷺ نے مجھے حکم دیا کہ میں ہر نماز کے بعد معوذات (پناہ مانگنے والی سورتیں) پڑھوں۔ ترمذی کے الفاظ ہیں: رسول اللہ ﷺ نے مجھے حکم دیا کہ میں ہر نماز کے بعد معوذتین (سورۂ فلق اور سورۂ ناس) پڑھوں۔",
+    "bn": "উকবা ইবনু আমির বলেন: রাসূলুল্লাহ ﷺ আমাকে প্রত্যেক নামাজের পর মুআওবিযাত (আশ্রয় চাওয়ার সূরাগুলো) পড়তে আদেশ করেছেন। তিরমিযীর বর্ণনায়: রাসূলুল্লাহ ﷺ আমাকে প্রত্যেক নামাজের পর মুআওবিযাতাইন (সূরা ফালাক ও সূরা নাস) পড়তে আদেশ করেছেন।"
+   }
+  }
+ },
+ "explanations": [
+  {
+   "url": "https://sunnah.com/bukhari:3435",
+   "from": "A Muslim believes in Muhammad ﷺ and in Jesus, peace be upon him, as an honoured servant and messenger of Allah.",
+   "to": "A Muslim believes in Muhammad ﷺ and in Jesus, peace be upon him, as a servant and honoured messenger of Allah, and believes in Paradise and the Fire."
+  }
+ ],
+ "add": [
+  {
+   "lesson": "9.2",
+   "after": "9.2.1",
+   "why": "the evening list lacked it",
+   "source": "https://sunnah.com/tirmidhi:3391",
+   "item": {
+    "id": "9.2.3",
+    "order": 3,
+    "key": "bika-amsayna",
+    "starter": false,
+    "title": {
+     "ar": "دعاء المساء",
+     "en": "Supplication for the evening",
+     "ur": "شام کی دعا",
+     "bn": "সন্ধ্যার দোয়া"
+    },
+    "recite": [
+     {
+      "ar": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      "count": 1,
+      "translit": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūtu, wa ilayka n-nushūr",
+      "meaning": {
+       "en": "O Allah, by You we have reached the evening, and by You we have reached the morning; by You we live, and by You we die, and to You is the Resurrection.",
+       "ur": "اے اللہ! تیرے ہی نام سے ہم نے شام کی اور تیرے ہی نام سے صبح کی، تیرے ہی نام سے ہم جیتے ہیں اور تیرے ہی نام سے مرتے ہیں، اور تیری ہی طرف اٹھ کر جانا ہے۔",
+       "bn": "হে আল্লাহ, আপনার মাধ্যমেই আমরা সন্ধ্যায় উপনীত হয়েছি এবং আপনার মাধ্যমেই সকালে উপনীত হই। আপনার মাধ্যমেই আমরা বেঁচে থাকি ও আপনার মাধ্যমেই মৃত্যুবরণ করি, আর আপনার দিকেই পুনরুত্থান।"
+      }
+     }
+    ],
+    "links": [],
+    "evidence": [
+     {
+      "kind": "hadith",
+      "text_ar": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: أَنَّهُ كَانَ يَقُولُ إِذَا أَصْبَحَ: «اللهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ» وَإِذَا أَمْسَى قَالَ: «بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ» قَالَ: وَمَرَّةً أُخْرَى: «وَإِلَيْكَ الْمَصِيرُ».",
+      "meaning": {
+       "en": "Abu Hurayrah (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him): Upon reaching the morning, he used to say: \"O Allah, by You we have reached the morning, and by You we have reached the evening; by You we live, and by You we die, and to You is the Resurrection.\" Upon reaching the evening, he would say: \"By You we have reached the evening, and by You we have reached the morning, by You we live, and by You we die, and to You is the resurrection.\" He said: And another time: \"And to You is the final destination.\".",
+       "ur": "ابو ہریرہ رضی اللہ عنہ سے روایت ہے کہ اللہ کے نبی صلی اللہ علیہ و سلم  نے فرمایا: \"جب صبح ہوتی تو رسول اللہ ﷺ یہ دعا پڑھتے: ”اللَّهُمَّ بِك أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِك نَحْيَا، وَبِك نَمُوتُ، وَإِلَيْك النُّشُورُ“ (اے اللہ ! تیری حفاظت میں ہم نے صبح کی اور تیری حفاظت میں ہی شام کی اور تیرے ہی نام پر ہم زندہ ہوتے اور تیرے ہی نام پر ہم مرتے ہیں اور تیری ہی طرف اٹھ کر جانا ہے)۔ اورجب شام ہوتی تو آپ ﷺ یہ دعا پڑھتے: ”بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ“ (اے اللہ ! تیری حفاظت میں ہم نے شام کی اور تیری حفاظت میں ہم نے صبح کی اور تیرے ہی نام پر ہم زندہ ہوتے اور تیرے ہی نام پر ہم مرتے ہیں اور تیری ہی طرف لوٹ کر جانا ہے)۔ کبھی کبھی آپ (وَإِلَيْكَ النُّشُورُ) کی جگہ پر (وَإِلَيْكَ الْمَصِيرُ) بھی کہتے تھے۔",
+       "bn": "আবূ হুরাইরাহ্ রাদিয়াল্লাহু আনহু সূত্রে নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম হতে বর্ণিত: তিনি ভোরে উপনীত হয়ে বলতেন: “হে আল্লাহ! আপনার অনুগ্রহে আমরা ভোরে উপনীত হই, সন্ধ্যায় উপনীত হই এবং বাঁচি ও মরি। আর আপনার দিকেই আমাদের প্রত্যাবর্তন”। আর তিনি যখন সন্ধ্যায় উপনীত হতেন তখন বলতেন: “হে আল্লাহ! আপনারই সাহায্যে আমরা সন্ধ্যায় উপনীত হই এবং সকালে উপনীত হই, আপনার নামেই আমরা বাঁচি ও মরি এবং আপনারই দিকে আমাদের প্রত্যাবর্তন” তিনি বলেন: অন্য বার: \"আপনার দিকেই গন্তব্য।\""
+      },
+      "meaning_source": {
+       "bn": "HadeethEnc.com"
+      },
+      "ref": "رواه أبو داود والترمذي والنسائي في الكبرى وابن ماجه",
+      "grade": "حسن",
+      "url": "https://hadeethenc.com/ar/browse/hadith/5490",
+      "ref_tr": {
+       "en": "Narrated by Abu Dawud, at-Tirmidhi, an-Nasa'i (al-Kubra) and Ibn Majah",
+       "ur": "روایت: ابو داؤد، ترمذی، نسائی (الکبریٰ)، ابن ماجہ",
+       "bn": "বর্ণনায়: আবু দাউদ, তিরমিযী, নাসাঈ (আল-কুবরা), ইবনু মাজাহ"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -7,9 +7,15 @@
 <meta property="og:title" content="المسلم الجديد"><meta property="og:description" content="تعلّم أساسيات دينك خطوة بخطوة، من القرآن الكريم والسنة الصحيحة. Learn the basics of Islam step by step."><meta property="og:type" content="website"><meta property="og:image" content="https://abdulhamid-nahhas.github.io/new-muslim/icons/share-2.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="المسلم الجديد"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E6E5E1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon2-192.png"><link rel="apple-touch-icon" href="icons/icon2-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{if(JSON.parse(localStorage['new-muslim-1']||'{}').theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script>
+// Before anything else: the chosen theme, so the page does not flash, and the lessons in the chosen language, so they arrive early.
+try{const s=JSON.parse(localStorage['new-muslim-1']||'{}');if(s.theme==='dark')document.documentElement.dataset.theme='dark';
+if(s.sex&&/^(ar|en|ur|bn)$/.test(s.lang))document.head.append(Object.assign(document.createElement('link'),{rel:'preload',as:'fetch',crossOrigin:'anonymous',href:`data/${s.lang}.json`}))}catch{}
+</script>
 <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/activities.js"><link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/art.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/cities.js"><link rel="modulepreload" href="js/content.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/evidence.js"><link rel="modulepreload" href="js/i18n.js"><link rel="modulepreload" href="js/lesson.js"><link rel="modulepreload" href="js/listen.js"><link rel="modulepreload" href="js/notify.js"><link rel="modulepreload" href="js/page.js"><link rel="modulepreload" href="js/pages/adhkar.js"><link rel="modulepreload" href="js/pages/city.js"><link rel="modulepreload" href="js/pages/learn.js"><link rel="modulepreload" href="js/pages/lesson.js"><link rel="modulepreload" href="js/pages/prayer.js"><link rel="modulepreload" href="js/pages/qibla.js"><link rel="modulepreload" href="js/pages/settings.js"><link rel="modulepreload" href="js/pages/today.js"><link rel="modulepreload" href="js/pages/welcome.js"><link rel="modulepreload" href="js/prayer.js"><link rel="modulepreload" href="js/speak.js"><link rel="modulepreload" href="js/store.js"><link rel="modulepreload" href="js/terms.js"><link rel="modulepreload" href="js/ui.js">
 </head>
 <body><div id="app"><p style="padding:40vh 0;text-align:center">المسلم الجديد</p></div>
+<noscript><p style="padding:20px;text-align:center">يحتاج هذا الموقع إلى تفعيل جافاسكربت في متصفحك.<br><span lang="en" dir="ltr">This site needs JavaScript. Please turn it on in your browser.</span></p></noscript>
 <script src="lib/adhan.umd.min.js"></script><script src="lib/rig.js"></script><script type="module" src="js/app.js"></script>
 </body></html>

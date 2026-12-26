@@ -3,7 +3,7 @@
    a sunken one (--in, --in-s) is a track, a picture frame or the chosen option. Orange marks what is active. */
 :root{
   color-scheme:light;
-  --bg:light-dark(#E6E5E1,#1E1F23); --card:var(--bg); --calm:var(--bg); --sand:var(--bg);
+  --bg:light-dark(#E6E5E1,#1E1F23); --card:var(--bg); --calm:var(--bg);
   --ink:light-dark(#25262A,#F1F1EF); --muted:light-dark(#595A60,#ACADB2);
   --primary:light-dark(#E8613A,#F0693F); --on:light-dark(#1D1008,#1D1E22); --accent-ink:light-dark(#9C3511,#FF9A75); --gold:var(--accent-ink);
   --gold-line:light-dark(#B9552F,#F0906C); --line:light-dark(#CFCDC6,#34363C); --track:light-dark(#D2D0C9,#33353B); --mid:light-dark(#C4532F,#C9562F);

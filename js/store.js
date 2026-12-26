@@ -10,7 +10,6 @@ const base = {
   asr: 'standard',
   alerts: { fajr: 'sound', dhuhr: 'sound', asr: 'sound', maghrib: 'sound', isha: 'sound' },
   pre: 0,
-  muezzin: 'khalaf-1',
   pause: false,
   neutral: false,
   size: 1,

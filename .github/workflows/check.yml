@@ -1,0 +1,16 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The content is complete, and the files made from it are up to date
+        run: python3 tools/build.py --check
+      - name: Prayer times, interface texts and offline list
+        run: node tools/test.mjs

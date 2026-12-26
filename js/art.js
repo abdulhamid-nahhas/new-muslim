@@ -29,7 +29,6 @@ const sky = [
 const hills = `<path d="M0 168c70-40 130-28 200-8s130 10 190-18v78H0z" fill="#8FC0BC"/><path d="M0 196c90-24 170-14 240-4s110 2 150-10v38H0z" fill="#3F8A85"/>`;
 const moon = (x, y, s, f) =>
   `<path transform="translate(${x} ${y}) scale(${s})" d="M12-38a40 40 0 1 0 28 58 32 32 0 1 1-28-58z" fill="${f}"/>`;
-const pal = (x, f) => `<path d="M${x} 150V72c0-18 14-24 26-38 12 14 26 20 26 38v78z" fill="${f}"/>`;
 const leaf = (x, y, r, f = '#3F8A85') =>
   `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0c4-20 24-28 44-26-2 22-22 34-44 26z" fill="${f}"/>`;
 const A = {
@@ -293,7 +292,6 @@ const I = {
   check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
   play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
   sound: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>',
-  x: '<path d="M6 6l12 12M18 6L6 18"/>',
   link: '<path d="M14 5h5v5M19 5l-8 8M10 6H5v13h13v-5"/>',
 };
 export const icon = (k, s = 24) =>
