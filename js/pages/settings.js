@@ -4,7 +4,7 @@ import { METHODS, place } from '../prayer.js';
 import { icon } from '../art.js';
 import { esc, $, bar } from '../dom.js';
 import { D } from '../content.js';
-import { app, modeSwitch, theme, LOOKS, tint, tintsOf, methodName, size, toggle, bindToggles } from '../ui.js';
+import { app, theme, LOOKS, tint, tintsOf, methodName, size, toggle, bindToggles } from '../ui.js';
 import { keepPlace, onLeave } from '../page.js';
 import { play, stopSound } from '../audio.js';
 import { reschedule, available } from '../notify.js';
@@ -44,7 +44,7 @@ export function settings() {
   // Each preview shows the colours chosen for that look.
   const worn = k => (k === 'soft' ? `data-accent="${S.accent}" data-tone="${S.tone}"` : `data-tint="${tint(k)}"`);
   app.className = '';
-  app.innerHTML = `${bar(t('settings'), '', '#today')}<main class="set"><h2>${t('language')}</h2>${seg('lang', Object.entries(LANGS))}<h2>${t('look')}</h2><div class="tog"><b class="grow">${t('nightMode')}</b>${modeSwitch()}</div><h2>${t('style')}</h2><div class="looks" role="group" aria-label="${t('style')}">${LOOKS.style
+  app.innerHTML = `${bar(t('settings'), '', '#today')}<main class="set"><h2>${t('language')}</h2>${seg('lang', Object.entries(LANGS))}<h2>${t('style')}</h2><div class="looks" role="group" aria-label="${t('style')}">${LOOKS.style
     .map(
       k =>
         `<button data-set="style" data-v="${k}" aria-pressed="${S.style === k}"><span class="pv" data-pv="${k}" ${worn(k)} aria-hidden="true"><i class="c"></i><i class="d"></i><i class="n"></i><i class="l"></i></span>${t('st_' + k)}</button>`,
