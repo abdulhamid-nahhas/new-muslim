@@ -3,13 +3,13 @@
    data-pv gives a small preview in the settings the same colours as the look it stands for. */
 
 /* Colours of the soft look: the accent, then the shade of page and text. */
-[data-accent=orange],[data-style] [data-pv=soft]{--primary:light-dark(#E8613A,#F0693F);--on:light-dark(#1D1008,#1D1E22);--accent-ink:light-dark(#9C3511,#FF9A75)}
+[data-accent=orange],[data-pv=soft]{--primary:light-dark(#E8613A,#F0693F);--on:light-dark(#1D1008,#1D1E22);--accent-ink:light-dark(#9C3511,#FF9A75);--gold-line:light-dark(#B9552F,#F0906C);--mid:light-dark(#C4532F,#C9562F)}
 [data-accent=green]{--primary:light-dark(#3BA675,#45BF88);--on:light-dark(#04190E,#0A1F15);--accent-ink:light-dark(#0F5A38,#7FDDB1);--gold-line:light-dark(#2B7D58,#5CC596);--mid:light-dark(#2C8A5F,#359A6D)}
 [data-accent=teal]{--primary:light-dark(#2A9DA0,#45B9BB);--on:light-dark(#031A1B,#072022);--accent-ink:light-dark(#0B565A,#86DEDF);--gold-line:light-dark(#1F7A7D,#5AC3C5);--mid:light-dark(#218083,#329496)}
 [data-accent=blue]{--primary:light-dark(#4A8BDB,#5C9DED);--on:light-dark(#051426,#0B1726);--accent-ink:light-dark(#174C8E,#9CC6FF);--gold-line:light-dark(#3A73B8,#74ADF2);--mid:light-dark(#356FB8,#4680C8)}
 [data-accent=purple]{--primary:light-dark(#9275DB,#A58DEC);--on:light-dark(#10072A,#150C2E);--accent-ink:light-dark(#54319F,#CBBBFF);--gold-line:light-dark(#7557C0,#B09BF0);--mid:light-dark(#7859C4,#856BD0)}
 [data-accent=rose]{--primary:light-dark(#DF6A90,#EB7BA0);--on:light-dark(#2A0714,#2A0A17);--accent-ink:light-dark(#8F1F49,#FFA9C4);--gold-line:light-dark(#BB4A70,#EE8BAC);--mid:light-dark(#BF4C74,#C95A81)}
-[data-tone=stone],[data-style] [data-pv=soft]{--bg:light-dark(#E6E5E1,#1E1F23);--ink:light-dark(#25262A,#F1F1EF);--muted:light-dark(#595A60,#ACADB2);--hi:light-dark(#FFFFFF,#2C2E34);--lo:light-dark(#C3C1BA,#0E0F11);--glass:var(--bg);--nav:var(--bg);--btn:transparent;--scene:none;--r:20px;--up-s:-3px -3px 7px var(--hi),3px 3px 7px var(--lo);--in:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi)}
+[data-tone=stone],[data-pv=soft]{--bg:light-dark(#E6E5E1,#1E1F23);--ink:light-dark(#25262A,#F1F1EF);--muted:light-dark(#595A60,#ACADB2);--hi:light-dark(#FFFFFF,#2C2E34);--lo:light-dark(#C3C1BA,#0E0F11);--glass:var(--bg);--nav:var(--bg);--btn:transparent;--scene:none;--r:20px;--up-s:-3px -3px 7px var(--hi),3px 3px 7px var(--lo);--in:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi)}
 [data-tone=sand]{--bg:light-dark(#EAE1D0,#231D16);--ink:light-dark(#2B2418,#F5EFE5);--muted:light-dark(#5F5546,#BDB2A2);--line:light-dark(#D3C8B4,#3B3329);--track:light-dark(#D3C8B4,#3A3228);--hi:light-dark(#FFFAEF,#342C22);--lo:light-dark(#C7BCA6,#110D08);--knob:light-dark(#FBF6EC,#54493B)}
 [data-tone=sage]{--bg:light-dark(#DDE6DF,#18211C);--ink:light-dark(#1C2821,#EDF4EF);--muted:light-dark(#4C5B52,#A9B8AF);--line:light-dark(#C5D0C8,#2E3A33);--track:light-dark(#C5D1C8,#2D3932);--hi:light-dark(#F8FFFA,#26322B);--lo:light-dark(#B7C3BA,#0A100D);--knob:light-dark(#F5FAF6,#44534A)}
 [data-tone=sky]{--bg:light-dark(#DDE4ED,#171E29);--ink:light-dark(#1B2430,#EDF2F9);--muted:light-dark(#4D5969,#A8B4C5);--line:light-dark(#C5CEDA,#2D3746);--track:light-dark(#C5CEDA,#2C3645);--hi:light-dark(#F9FCFF,#253042);--lo:light-dark(#B6C0CE,#090E16);--knob:light-dark(#F5F9FD,#445063)}
@@ -34,7 +34,7 @@
 [data-style=smoke],[data-pv=smoke]{
   --bg:light-dark(#E9E4DC,#17181A);--ink:light-dark(#29231C,#F6F4F1);--muted:light-dark(#544B40,#CFCBC5);
   --primary:light-dark(#6F4C22,#ECD0A8);--on:light-dark(#FFFFFF,#2A1D0C);--accent-ink:light-dark(#66451E,#F5E2C6);--gold-line:light-dark(#97703F,#C3A67C);--mid:light-dark(#97703F,#A98C62);
-  --glass:light-dark(#FFFCF785,#46464A80);--btn:light-dark(#FFFCF7A3,#FFFFFF14);--well:light-dark(#5A514621,#0B0B0C38);--nav:light-dark(#FFFCF7AB,#3A3A3EDB);
+  --glass:light-dark(#FFFCF785,#46464A80);--btn:light-dark(#FFFCF7A3,#FFFFFF0F);--well:light-dark(#5A514621,#0B0B0C38);--nav:light-dark(#FFFCF7AB,#3A3A3EDB);
   --rim:light-dark(#FFFFFFB3,#FFFFFF26);--top:light-dark(#FFFFFF,#FFFFFF52);--shade:light-dark(#5239181F,#00000061);--line:light-dark(#5A514636,#FFFFFF21);--track:light-dark(#5A51463B,#FFFFFF2B);
   --r:22px;--r-lg:26px;
   --scene:radial-gradient(80% 44% at 84% 14%,light-dark(#E6CFAE,#66513A),transparent),radial-gradient(80% 50% at 0 72%,light-dark(#C9D2D6,#33414A),transparent)}
@@ -46,10 +46,17 @@
   --rim:light-dark(#FFFFFF,#FFFFFF17);--top:light-dark(#FFFFFF,#FFFFFF1F);--shade:light-dark(#4B348026,#00000059);--line:light-dark(#DDD4F0,#FFFFFF1C);--track:light-dark(#DDD4F0,#FFFFFF24);
   --r:22px;--r-lg:26px;
   --scene:radial-gradient(70% 40% at 50% 104%,color-mix(in srgb,var(--ball) 34%,transparent),transparent),linear-gradient(light-dark(#F6F2FD,#332B49),light-dark(#E4DCF4,#15121F))}
+/* An accent chosen for one of these looks, in place of its own. The liquid bar then keeps one colour on every page. */
+[data-tint=orange]{--ball:#FF9A5C;--on-ball:#2E1200;--primary:light-dark(#B0430E,#FFB08A);--on:light-dark(#FFFFFF,#331200);--accent-ink:light-dark(#86300A,#FFC9AE);--gold-line:light-dark(#B0430E,#FFB08A);--mid:light-dark(color-mix(in srgb,#B0430E 70%,#fff),color-mix(in srgb,#FFB08A 62%,#000))}
+[data-tint=green]{--ball:#5FDB9B;--on-ball:#04210F;--primary:light-dark(#1F7547,#7FDDB1);--on:light-dark(#FFFFFF,#04210F);--accent-ink:light-dark(#125836,#9BE8C5);--gold-line:light-dark(#1F7547,#7FDDB1);--mid:light-dark(color-mix(in srgb,#1F7547 70%,#fff),color-mix(in srgb,#7FDDB1 62%,#000))}
+[data-tint=teal]{--ball:#4FD8DB;--on-ball:#022224;--primary:light-dark(#0F6C72,#7FDDE0);--on:light-dark(#FFFFFF,#022224);--accent-ink:light-dark(#0A5359,#A0E8EA);--gold-line:light-dark(#0F6C72,#7FDDE0);--mid:light-dark(color-mix(in srgb,#0F6C72 70%,#fff),color-mix(in srgb,#7FDDE0 62%,#000))}
+[data-tint=blue]{--ball:#7DB4FF;--on-ball:#071A33;--primary:light-dark(#1A5BB0,#8FC0FF);--on:light-dark(#FFFFFF,#071A33);--accent-ink:light-dark(#164E98,#B4D5FF);--gold-line:light-dark(#1A5BB0,#8FC0FF);--mid:light-dark(color-mix(in srgb,#1A5BB0 70%,#fff),color-mix(in srgb,#8FC0FF 62%,#000))}
+[data-tint=purple]{--ball:#B9A2FF;--on-ball:#180B3A;--primary:light-dark(#6340B0,#CABDF6);--on:light-dark(#FFFFFF,#1D1636);--accent-ink:light-dark(#4D3190,#DAD0FB);--gold-line:light-dark(#6340B0,#CABDF6);--mid:light-dark(color-mix(in srgb,#6340B0 70%,#fff),color-mix(in srgb,#CABDF6 62%,#000))}
+[data-tint=rose]{--ball:#FF8FB3;--on-ball:#330A1B;--primary:light-dark(#AB2C59,#FFA9C4);--on:light-dark(#FFFFFF,#330A1B);--accent-ink:light-dark(#8A1F46,#FFC6D8);--gold-line:light-dark(#AB2C59,#FFA9C4);--mid:light-dark(color-mix(in srgb,#AB2C59 70%,#fff),color-mix(in srgb,#FFA9C4 62%,#000))}
 /* The colour of the ball and of the light under it follows the page. */
-[data-style=liquid]:has(.tabs a:nth-child(2)[aria-current]){--ball:#FFB84D;--on-ball:#2A1700}
-[data-style=liquid]:has(.tabs a:nth-child(3)[aria-current]){--ball:#7FE3FF;--on-ball:#00212B}
-[data-style=liquid]:has(.tabs a:nth-child(4)[aria-current]){--ball:#FF9F80;--on-ball:#2E0D00}
+[data-style=liquid]:not([data-tint]):has(.tabs a:nth-child(2)[aria-current]){--ball:#FFB84D;--on-ball:#2A1700}
+[data-style=liquid]:not([data-tint]):has(.tabs a:nth-child(3)[aria-current]){--ball:#7FE3FF;--on-ball:#00212B}
+[data-style=liquid]:not([data-tint]):has(.tabs a:nth-child(4)[aria-current]){--ball:#FF9F80;--on-ball:#2E0D00}
 
 [data-style],[data-pv]:not([data-pv=soft]){
   --card:var(--bg);--calm:var(--btn);--gold:var(--accent-ink);--knob:light-dark(#FFFFFF,#E9ECF2);--hi:transparent;--lo:var(--shade);
@@ -128,6 +135,12 @@
 .pv i{position:absolute;display:block}.pv .c{inset:12px 12px auto;height:36px;border-radius:calc(var(--r)*.45);background:var(--glass,var(--bg));box-shadow:var(--up-s)}.pv .d{top:56px;inset-inline-start:12px;width:38px;height:16px;border-radius:9px;background:var(--primary)}
 .pv .n{inset:auto 9px 9px;height:20px;border-radius:12px;background:var(--nav,var(--bg));box-shadow:var(--up-s)}.pv .l{bottom:12px;inset-inline-start:13px;width:22px;height:14px;border-radius:8px;background:var(--btn,transparent);box-shadow:var(--in)}
 .pv[data-pv=drops] .d{width:20px;height:20px;border-radius:50%;box-shadow:34px 0 0 var(--btn),-34px 0 0 var(--btn)}.pv[data-pv=smoke] .l{width:32px;background:var(--primary)}.pv[data-pv=liquid] .l{bottom:18px;width:20px;height:20px;border-radius:50%;background:var(--ball)}
-.dots button{display:flex;align-items:center;gap:8px}.dots i{width:22px;height:22px;border-radius:50%;flex:none;background:var(--primary);box-shadow:inset 0 0 0 1px #0002}.dots.tones i{background:linear-gradient(135deg,var(--bg) 50%,var(--ink) 50%);box-shadow:0 0 0 1px var(--muted)}
+.with{display:flex;align-items:center;gap:8px}.with .i{color:var(--accent-ink)}
+/* Colours to tap: round for the accent, a small page with a letter on it for the shade. */
+.sw{display:flex;flex-wrap:wrap;gap:12px 7px}.tones{gap:12px}.sw button{padding:0;border-radius:50%}
+.sw i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on);font-style:normal;box-shadow:0 0 0 1px #0000001f,0 3px 8px #0003}.sw i .i{opacity:0}
+.sw [aria-pressed=true] i{outline:3px solid var(--primary);outline-offset:2px}.sw [aria-pressed=true] .i{opacity:1}
+.tones button{border-radius:14px}.tones i{width:54px;height:60px;border-radius:14px;background:var(--bg);color:var(--ink);font:600 24px/1 var(--ui);box-shadow:0 0 0 1px var(--muted),0 3px 8px #0003}
+[data-style=liquid] .accents i{background:var(--ball);color:var(--on-ball)}[data-style=liquid] .accents .own{background:conic-gradient(#C9F04D 25%,#FFB84D 0 50%,#7FE3FF 0 75%,#FF9F80 0)}
 
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){[data-style]{--glass:light-dark(#FFFFFF,#2A2C33)!important;--nav:light-dark(#FFFFFF,#2A2C33)!important}[data-style] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}

@@ -17,6 +17,7 @@ const base = {
   style: 'soft',
   accent: 'orange',
   tone: 'stone',
+  tints: {}, // the accent chosen for each of the other looks
   counts: {},
   cityOk: false,
   last: null,

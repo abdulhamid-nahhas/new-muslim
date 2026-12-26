@@ -24,6 +24,9 @@ export const LOOKS = {
   accent: ['orange', 'green', 'teal', 'blue', 'purple', 'rose'],
   tone: ['stone', 'sand', 'sage', 'sky', 'blush'],
 };
+// The accents another look can take, its own first. The one closest to its own is left out.
+export const tintsOf = style => ['own', ...LOOKS.accent.filter(a => a !== { clear: 'blue', drops: 'purple' }[style])];
+export const tint = style => (tintsOf(style).includes(S.tints?.[style]) ? S.tints[style] : 'own');
 // Day is the default; the choices are kept on the device. index.html sets the same attributes before the first paint.
 export const theme = () => {
   const dark = S.theme === 'dark',
@@ -34,6 +37,8 @@ export const theme = () => {
     if (own) h.dataset[k] = S[k];
     else delete h.dataset[k];
   }
+  if (h.dataset.style && tint(S.style) !== 'own') h.dataset.tint = tint(S.style);
+  else delete h.dataset.tint;
   $('meta[name=theme-color]').content = getComputedStyle(document.body).backgroundColor;
   document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-checked', dark));
 };

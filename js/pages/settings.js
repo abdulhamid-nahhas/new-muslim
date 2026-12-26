@@ -4,7 +4,7 @@ import { METHODS, place } from '../prayer.js';
 import { icon } from '../art.js';
 import { esc, $, bar } from '../dom.js';
 import { D } from '../content.js';
-import { app, modeSwitch, theme, LOOKS, methodName, size, toggle, bindToggles } from '../ui.js';
+import { app, modeSwitch, theme, LOOKS, tint, tintsOf, methodName, size, toggle, bindToggles } from '../ui.js';
 import { keepPlace, onLeave } from '../page.js';
 import { play, stopSound } from '../audio.js';
 import { reschedule, available } from '../notify.js';
@@ -12,15 +12,44 @@ import { reschedule, available } from '../notify.js';
 export function settings() {
   const seg = (k, o) =>
     `<div class="chips" role="group">${o.map(([v, l]) => `<button data-set="${k}" data-v="${v}" aria-pressed="${String(S[k]) === String(v)}">${l}</button>`).join('')}</div>`;
-  const dots = k =>
-    `<div class="chips dots ${k}s" role="group" aria-label="${t(k)}">${LOOKS[k].map(v => `<button data-set="${k}" data-v="${v}" aria-pressed="${S[k] === v}"><i data-${k}="${v}" aria-hidden="true"></i>${t(k[0] + '_' + v)}</button>`).join('')}</div>`;
+  const soft = S.style === 'soft';
+  const head = (k, i) => `<h2 class="with">${icon(i, 22)}${t(k)}</h2>`;
+  // Colours to tap. Their names are only read aloud, not shown.
+  const swatches = (k, all, now, look, label) =>
+    `<div class="sw ${k}s" role="group" aria-label="${t(k)}">${all.map(v => `<button data-set="${soft ? k : 'tint'}" data-v="${v}" aria-pressed="${now === v}" aria-label="${label(v)}"><i ${look(v)} aria-hidden="true">${k === 'tone' ? 'أ' : icon('check', 22)}</i></button>`).join('')}</div>`;
+  const accents = soft
+    ? swatches(
+        'accent',
+        LOOKS.accent,
+        S.accent,
+        v => `data-accent="${v}"`,
+        v => t('a_' + v),
+      )
+    : swatches(
+        'accent',
+        tintsOf(S.style),
+        tint(S.style),
+        v => (v === 'own' ? `class="own" data-pv="${S.style}"` : `data-tint="${v}"`),
+        v => t('a_' + v),
+      );
+  const tones = () =>
+    head('tone', 'shade') +
+    swatches(
+      'tone',
+      LOOKS.tone,
+      S.tone,
+      v => `data-tone="${v}"`,
+      v => t('t_' + v),
+    );
+  // Each preview shows the colours chosen for that look.
+  const worn = k => (k === 'soft' ? `data-accent="${S.accent}" data-tone="${S.tone}"` : `data-tint="${tint(k)}"`);
   app.className = '';
   app.innerHTML = `${bar(t('settings'), '', '#today')}<main class="set"><h2>${t('language')}</h2>${seg('lang', Object.entries(LANGS))}<h2>${t('look')}</h2><div class="tog"><b class="grow">${t('nightMode')}</b>${modeSwitch()}</div><h2>${t('style')}</h2><div class="looks" role="group" aria-label="${t('style')}">${LOOKS.style
     .map(
       k =>
-        `<button data-set="style" data-v="${k}" aria-pressed="${S.style === k}"><span class="pv" data-pv="${k}" aria-hidden="true"><i class="c"></i><i class="d"></i><i class="n"></i><i class="l"></i></span>${t('st_' + k)}</button>`,
+        `<button data-set="style" data-v="${k}" aria-pressed="${S.style === k}"><span class="pv" data-pv="${k}" ${worn(k)} aria-hidden="true"><i class="c"></i><i class="d"></i><i class="n"></i><i class="l"></i></span>${t('st_' + k)}</button>`,
     )
-    .join('')}</div>${S.style === 'soft' ? `<h2>${t('accent')}</h2>${dots('accent')}<h2>${t('tone')}</h2>${dots('tone')}` : ''}<h2>${t('path')}</h2>${seg(
+    .join('')}</div>${head('accent', 'palette')}${accents}${soft ? tones() : ''}<h2>${t('path')}</h2>${seg(
     'sex',
     [
       ['men', t('man')],
@@ -51,7 +80,8 @@ export function settings() {
     b.onclick = () => {
       const k = b.dataset.set,
         v = b.dataset.v;
-      save({ [k]: k === 'size' || k === 'pre' ? +v : v });
+      if (k === 'tint') save({ tints: { ...S.tints, [S.style]: v } });
+      else save({ [k]: k === 'size' || k === 'pre' ? +v : v });
       // The pause belongs to the women's page only; it must not stay on where it cannot be turned off.
       if (k === 'sex' && v === 'men') save({ pause: false });
       if (k === 'lang') setLang(v);

@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 // Before anything else: the chosen theme, so the page does not flash, and the lessons in the chosen language, so they arrive early.
-try{const s=JSON.parse(localStorage['new-muslim-1']||'{}');const h=document.documentElement.dataset;if(s.theme==='dark')h.theme='dark';if(/^(clear|drops|smoke|liquid)$/.test(s.style))h.style=s.style;else{if(s.accent&&s.accent!=='orange')h.accent=s.accent;if(s.tone&&s.tone!=='stone')h.tone=s.tone}
+try{const s=JSON.parse(localStorage['new-muslim-1']||'{}');const h=document.documentElement.dataset;if(s.theme==='dark')h.theme='dark';if(/^(clear|drops|smoke|liquid)$/.test(s.style)){h.style=s.style;const c=s.tints&&s.tints[s.style];if(c&&c!=='own')h.tint=c}else{if(s.accent&&s.accent!=='orange')h.accent=s.accent;if(s.tone&&s.tone!=='stone')h.tone=s.tone}
 if(s.sex&&/^(ar|en|ur|bn)$/.test(s.lang))document.head.append(Object.assign(document.createElement('link'),{rel:'preload',as:'fetch',crossOrigin:'anonymous',href:`data/${s.lang}.json`}))}catch{}
 </script>
 <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/themes.css">
