@@ -10,7 +10,7 @@ The site is plain HTML, CSS and JavaScript with no build step. To run it locally
 
 - Quran text and translations: [QuranEnc.com](https://quranenc.com). Hadith translations: [HadeethEnc.com](https://hadeethenc.com). Version numbers are listed on the site under Settings, and the texts must not be altered.
 - Recordings: Wikimedia Commons, under CC0, CC BY or CC BY-SA. Names and licences are listed on the site under Settings.
-- Font: Amiri Quran, SIL Open Font License (`fonts/amiri-quran-OFL.txt`).
+- Font: Amiri Quran, SIL Open Font License (`fonts/amiri-quran-OFL.txt`), for verses only. Interface text uses the device font on Apple devices, and Vazirmatn, Roboto and Noto Sans Bengali elsewhere (SIL Open Font License, texts in `fonts/`).
 - Prayer times: [adhan-js](https://github.com/batoulapps/adhan-js), MIT.
 
 Languages: Arabic, English, Urdu and Bengali. Verses and most hadiths use the translations published by QuranEnc.com and HadeethEnc.com. The Urdu and Bengali lesson explanations, adhkar and some hadiths are this site's own translation and have not been reviewed yet.

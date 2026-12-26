@@ -11,8 +11,10 @@
   --hi:light-dark(#FFFFFF,#2C2E34); --lo:light-dark(#C3C1BA,#0E0F11);
   --up:-7px -7px 16px var(--hi),8px 8px 18px var(--lo); --up-s:-4px -4px 9px var(--hi),4px 4px 10px var(--lo);
   --in:inset -3px -3px 7px var(--hi),inset 4px 4px 8px var(--lo); --in-s:inset -2px -2px 4px var(--hi),inset 2px 2px 5px var(--lo);
-  --ui:-apple-system,system-ui,Roboto,'Noto Sans Arabic',sans-serif; --hadith:var(--ui); --quran:'Amiri Quran',serif;
+  --ui:'Vazirmatn','Bengali Web','Roboto Web',system-ui,sans-serif; --hadith:var(--ui); --quran:'Amiri Quran',serif;
   --lh:1.7; --gut:20px; --r:20px; --r-lg:24px;
 }
+/* Only iPhone, iPad and Safari have the iPhone font. Chrome elsewhere reads -apple-system as its own font, so it stays out of --ui. */
+@supports (font:-apple-system-body){:root{--ui:-apple-system,system-ui,'Vazirmatn','Bengali Web',sans-serif}}
 :root[data-theme=dark]{color-scheme:dark}
 :root:lang(ur){--lh:1.9}

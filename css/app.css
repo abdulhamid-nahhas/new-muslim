@@ -1,5 +1,5 @@
 *{box-sizing:border-box;min-width:0}html{height:100%;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 calc(16px*var(--z,1))/var(--lh) var(--ui);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 calc(17px*var(--z,1))/var(--lh) var(--ui);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 #app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #app.tabbed{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}h1{font-size:1.5em;font-weight:600;line-height:1.4}h2{font-size:1.12em;font-weight:600}h3{font-size:.9em;font-weight:600;color:var(--gold)}
@@ -11,7 +11,7 @@ main{padding:8px var(--gut) 24px;display:flex;flex-direction:column;gap:18px;fle
 .pattern{position:absolute;inset:0;pointer-events:none}
 .round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:var(--up-s)}.round:active,.pill:active,.listen:active,.chips button:active,.opts button:active{box-shadow:var(--in-s)}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 20px;border-radius:18px;background:var(--bg);box-shadow:var(--up-s);color:var(--accent-ink);font-weight:600;font-size:1.06em;width:100%}.cta:active{box-shadow:var(--in)}.cta:disabled{opacity:.45}.cta.soft{color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:14px}.chips button{min-height:44px;padding:4px 16px;border-radius:22px;box-shadow:var(--up-s)}.chips button[aria-pressed=true]{box-shadow:var(--in);color:var(--accent-ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:12px 10px}.chips button{min-height:44px;padding:4px 14px;border-radius:22px;box-shadow:var(--up-s)}.chips button[aria-pressed=true]{box-shadow:var(--in);color:var(--accent-ink);font-weight:600}
 .mosque{display:block;width:100%;aspect-ratio:390/250;border:7px solid var(--bg);border-radius:28px;box-shadow:var(--up)}
 .welcome .mosque{height:min(32vh,300px);width:auto;margin:var(--gut) var(--gut) 0;flex:none}.welcome main{gap:14px;padding-top:18px}.welcome h1{font-size:1.85em}.pick{display:flex;gap:18px}.pick button{flex:1;padding:12px 8px;border-radius:20px;box-shadow:var(--up);font-weight:600;font-size:1.1em;display:flex;flex-direction:column;align-items:center;gap:4px}.pick [aria-pressed=true]{box-shadow:var(--in);color:var(--accent-ink)}.welcome .cta{margin-top:auto}
 .hero{padding:18px var(--gut) 14px;display:flex;flex-direction:column-reverse;gap:16px}.hero.short .mosque{aspect-ratio:auto;height:150px}.hero-t{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero-b{display:flex;align-items:center;gap:12px;flex:none}.hero h1{font-size:1.14em}.hero p{font-size:.86em;line-height:1.6;color:var(--muted)}
