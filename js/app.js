@@ -1,38 +1,51 @@
 import{S,load,save}from'./store.js';
 import{t,c,n,setLang,getLang,LANGS,locale}from'./i18n.js';
 import{PRAYERS,CITIES,METHODS,place,dayIn,timesOn,next,qibla}from'./prayer.js';
-import{icon,badge,pattern,lessonArt,mosque,star}from'./art.js';
-import{stopSound,lessonPages,setGlossary,setTitles,setLetters,showTerm}from'./lesson.js';
+import{icon,badge,pattern,mosque,star}from'./art.js';
+import{ev,stopSound,lessonPages,setGlossary,setTitles,setLetters,showTerm}from'./lesson.js';
 import{reschedule,available}from'./notify.js';
 import{read,hush,canRead,onVoices}from'./speak.js';
 import{esc,$,bar}from'./dom.js';
 
 // The letter sounds are ElevenLabs free-plan audio: non-commercial use, with elevenlabs.io named in the title. Keep the name while they are used.
 const INDEX=[[1,'path','ابدأ هنا','Start here','یہاں سے شروع کریں','এখান থেকে শুরু করুন'],[2,'star8','أركان الإسلام','Pillars of Islam','ارکانِ اسلام','ইসলামের রুকনসমূহ'],[3,'tree','أركان الإيمان','Pillars of faith','ارکانِ ایمان','ঈমানের রুকনসমূহ'],[4,'heart','الإحسان','Ihsan','احسان','ইহসান'],[5,'drop','الطهارة','Purification','طہارت','পবিত্রতা'],[6,'today','الصلاة','Prayer','نماز','নামাজ'],[7,'letter','الحروف العربية، الصوت من elevenlabs.io','Arabic letters, audio by elevenlabs.io','عربی حروف، آواز: elevenlabs.io','আরবি হরফ, অডিও: elevenlabs.io'],[8,'learn','سور من القرآن','Surahs','قرآن کی سورتیں','কুরআনের সূরা'],[9,'sun','الأذكار','Adhkar','اذکار','যিকির'],[10,'chat','أحاديث صحيحة','Authentic hadiths','صحیح احادیث','সহীহ হাদীস'],[11,'home','حياتك الجديدة','Your new life','آپ کی نئی زندگی','আপনার নতুন জীবন']].map(([id,ic,ar,en,ur,bn])=>({id,ic,title:{ar,en,ur,bn}}));
-// The shortest way to the first prayer. Lessons not in the content yet are skipped.
-const FIRST=['1.4','1.2','1.3','2.1','5.5','5.7','5.8','5.3','6.1','6.2','8.1','6.6','6.9'];
+// The journey: the eleven sections in six stages, prayer first because it is needed from the first day.
+const STAGES=[{ic:'path',s:[1],title:{ar:'البداية',en:'The beginning',ur:'آغاز',bn:'সূচনা'}},{ic:'drop',s:[5,6],title:{ar:'الطهارة والصلاة',en:'Purification and prayer',ur:'طہارت اور نماز',bn:'পবিত্রতা ও নামাজ'}},{ic:'star8',s:[2,3,4],title:{ar:'الإسلام والإيمان والإحسان',en:'Islam, faith and ihsan',ur:'اسلام، ایمان اور احسان',bn:'ইসলাম, ঈমান ও ইহসান'}},{ic:'learn',s:[8,7],title:{ar:'القرآن وحروفه',en:'The Quran and its letters',ur:'قرآن اور اس کے حروف',bn:'কুরআন ও তার হরফ'}},{ic:'sun',s:[9,10],title:{ar:'السنن والأذكار',en:'Sunnah and adhkar',ur:'سنتیں اور اذکار',bn:'সুন্নাহ ও যিকির'}},{ic:'home',s:[11],title:{ar:'حياتك الجديدة',en:'Your new life',ur:'آپ کی نئی زندگی',bn:'আপনার নতুন জীবন'}}];
 let DATA,byId={},timer;
 const app=$('#app');
 const forMe=x=>!x.audience||x.audience==='all'||x.audience===S.sex;
 const lessonsOf=s=>(DATA.sections.find(x=>x.section===s)?.lessons||[]).filter(forMe);
-const mine=()=>INDEX.flatMap(s=>lessonsOf(s.id));
-const path=()=>FIRST.map(i=>byId[i]).filter(l=>l&&forMe(l));
-const nextLesson=()=>[...path(),...mine()].find(l=>!S.done.includes(l.id));
+const stageLessons=g=>g.s.flatMap(lessonsOf);
+const mine=()=>STAGES.flatMap(stageLessons);
+const stageOf=l=>STAGES.find(g=>g.s.includes(+l.id.split('.')[0]));
+const isDone=l=>S.done.includes(l.id);
+// Where to go on: the page left open, or else the first lesson not done, looking onward from the last one first.
+const resume=()=>{const M=mine(),l=S.last&&byId[S.last.id],i=M.indexOf(l);if(i>=0&&!isDone(l))return l;return[...M.slice(i+1),...M].find(x=>!isDone(x))};
 const href=l=>'#lesson-'+l.id.replace('.','-');
 const go=h=>{if(location.hash===h)route();else location.hash=h};
 const clock=(d,tz)=>new Intl.DateTimeFormat(locale(),{hour:'numeric',minute:'2-digit',timeZone:tz}).format(d);
-const partOfDay=()=>{const p=place(S),now=new Date(),x=timesOn(S,dayIn(p.tz)),h=36e5;return now<+x.fajr||now>+x.maghrib+h?'night':now<+x.sunrise+h?'dawn':now>+x.maghrib-h?'dusk':'day'};
 const cityName=()=>{const p=place(S);return p.name?c(p.name):t('myLoc')};
 const jumuah=k=>k==='dhuhr'&&S.sex==='men'&&dayIn(place(S).tz).getDay()===5?'jumuah':k;
 
 const modeSwitch=()=>`<button class="mode" role="switch" aria-checked="${S.theme==='dark'}" aria-label="${t('nightMode')}">${icon('sun',18)}${icon('moon',18)}</button>`;
 // Day is the default; the choice is kept on the device.
 const theme=()=>{const dark=S.theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#1E1F23':'#E6E5E1';document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-checked',dark))};
-const lessonRow=l=>`<a class="row" href="${href(l)}"><span class="tick${S.done.includes(l.id)?' on':''}">${S.done.includes(l.id)?icon('check',20):''}</span><span class="grow">${esc(c(l.title))}</span>${icon('fwd',18)}</a>`;
+const lessonRow=l=>`<a class="row" href="${href(l)}"><span class="tick${isDone(l)?' on':''}">${isDone(l)?icon('check',20):''}</span><span class="grow">${esc(c(l.title))}</span>${icon('fwd',18)}</a>`;
+const SHORT={ar:'ع',en:'EN',ur:'اردو',bn:'বাং'};
+// One tap changes the whole page to that language.
+const langSwitch=()=>`<div class="langs" role="group" aria-label="${t('language')}">${Object.entries(SHORT).map(([k,v])=>`<button data-lang="${k}" lang="${k}" aria-label="${LANGS[k]}" aria-pressed="${k===getLang()}">${v}</button>`).join('')}</div>`;
+const ring=(v,x)=>`<span class="ring" style="--v:${Math.round(v)}"><b>${x}</b></span>`;
+const meter=(d,a)=>`<span class="meter" aria-hidden="true"><i style="width:${a?d/a*100:0}%"></i></span>`;
+const percent=x=>n(x,{style:'percent',maximumFractionDigits:0});
+// The next prayer, large, and the day's five below it. It keeps itself up to date.
+const prayerCard=five=>{const p=place(S),x=timesOn(S,dayIn(p.tz)),nx=next(S);return`<section class="pray" aria-label="${t('nextPrayer')}"><div class="between"><small>${t('nextPrayer')}</small><a class="pill" href="#city">${icon('pin',18)}${esc(cityName())}</a></div>
+  <div class="between now"><b>${t(jumuah(nx.key))}</b><b class="tm">${clock(nx.at,p.tz)}</b></div><p class="muted" id="nc"></p>
+  ${five?`<a class="five" href="#prayer">${PRAYERS.map(k=>`<span${k===nx.key?' class="on"':''}><small>${t(jumuah(k))}</small><b>${short(k===nx.key?nx.at:x[k],p.tz)}</b></span>`).join('')}</a>`:''}${S.cityOk?'':`<a class="hint ask" href="#city">${t('cityAsk')}</a>`}</section>`};
+const short=(d,tz)=>new Intl.DateTimeFormat(locale(),{hour:'numeric',minute:'2-digit',timeZone:tz}).formatToParts(d).filter(x=>x.type!=='dayPeriod').map(x=>x.value).join('').trim();
+const countdown=()=>{const k=next(S).key,tick=()=>{const x=next(S),m=Math.max(0,Math.ceil((x.at-Date.now())/6e4)),h=Math.floor(m/60);if(!$('#nc'))return;if(x.key!==k)return keepPlace(route);$('#nc').textContent=span(h,m%60)};tick();timer=setInterval(tick,15e3)};
+const keepPlace=f=>{const y=scrollY;f();scrollTo(0,y)};
 const shell=(tab,html)=>{app.className='tabbed';app.innerHTML=`${html}<nav class="tabs" aria-label="${t('app')}">${[['today','today'],['learn','learn'],['prayer','clock'],['adhkar','sun']].map(([k,i])=>`<a href="#${k}"${k===tab?' aria-current="page"':''}>${icon(i,25)}<span>${t(k)}</span></a>`).join('')}</nav>`};
 
-// First guess for the city: one in the device's time zone. The person can change it on the prayer screen.
-const cityHere=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return z==='Asia/Riyadh'?'riyadh':CITIES.find(x=>x.tz===z)?.id||S.city};
 function welcome(){
   let lang=getLang(),sex=S.sex;
   const draw=()=>{app.className='welcome';app.innerHTML=`${mosque('dawn')}<main><h1>${t('welcome')}</h1><p class="muted">${t('welcomeSub')}</p>
@@ -41,43 +54,45 @@ function welcome(){
     <button class="cta" id="go"${sex?'':' disabled'}>${t('start')}</button></main>`;
     app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLang(lang=b.dataset.l);draw()});
     app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sex=b.dataset.s;draw()});
-    $('#go').onclick=()=>{save({lang,sex,city:cityHere()});reschedule(true);go('#today')}};
+    $('#go').onclick=()=>{save({lang,sex});reschedule(true);go('#today')}};
   draw();
 }
 
 function today(){
-  const l=nextLesson(),tz=place(S).tz,day=dayIn(tz),k=Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/864e5);
+  const p=place(S),tz=p.tz,now=Date.now(),day=dayIn(tz),k=Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/864e5),x=timesOn(S,day);
   const H=lessonsOf(10).filter(x=>x.items[0].evidence[0].text_ar.length<190),h=H.length&&H[k%H.length],e=h&&h.items[0].evidence[0];
-  const acts=mine().flatMap(x=>(x.activities||[]).filter(a=>a.type==='daily_action').flatMap(a=>a.data.actions)),three=acts.length?[0,1,2].map(i=>(k*3+i)%acts.length):[],a=S.action?.day===k?S.action:null;
+  const M=mine(),done=M.filter(isDone).length,l=resume(),at=l&&S.last?.id===l.id?S.last:null;
+  const R=lessonsOf(8),surah=R[k%R.length],dhikr=byId[now<+x.fajr||now>+x.asr?'9.2':now<+x.dhuhr?'9.1':'9.3'];
   // Only Arabic and Urdu have a natural short name for the Hijri era; elsewhere the month name says enough.
-  const ownScript=['ar','ur'].includes(getLang());
-  const P=path(),greg=new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date()),hij=new Intl.DateTimeFormat(locale()+(locale().includes('-u-')?'-ca-islamic-umalqura':'-u-ca-islamic-umalqura'),{day:'numeric',month:'long',year:'numeric',timeZone:tz}).formatToParts(new Date()).filter((x,i,a)=>ownScript||x.type!=='era'&&!(x.type==='literal'&&(!i||a[i+1]?.type==='era'||a[i-1].type==='era'))).map(x=>x.value).join('').trim();
-  shell('today',`<header class="hero ${partOfDay()}">${mosque(partOfDay(),1)}<div class="hero-t"><div><h1>${t('greet')}</h1><p><bdi>${greg}</bdi> · <bdi>${hij}</bdi></p></div><div class="hero-b">${modeSwitch()}<a class="round" href="#prefs" aria-label="${t('settings')}">${icon('gear')}</a></div></div></header>
-  <main><a class="next" href="#prayer"><span><small>${t('nextPrayer')} · ${esc(cityName())}</small><b id="np"></b></span><span class="end"><b id="nt"></b><small id="nc"></small></span></a>
-  ${l?`<section><h2>${t('nextStep')}</h2><a class="step" href="${href(l)}">${lessonArt(l)}<span class="step-t"><b>${esc(c(l.title))}</b><span class="muted">${esc(c(l.summary))}</span></span></a></section>`:`<p class="note">${t('allRead')}</p>`}
-  <section><h2>${t('firstPath')}</h2><div class="trail">${P.map((x,i)=>`<a href="${href(x)}"${S.done.includes(x.id)?' class="on"':''}>${badge(S.done.includes(x.id)?'✓':n(i+1))}<span>${esc(c(x.title))}</span></a>`).join('')}</div></section>
+  const ownScript=['ar','ur'].includes(getLang()),fmt=o=>new Intl.DateTimeFormat(locale(),{...o,timeZone:tz}),hijri=o=>new Intl.DateTimeFormat(locale()+(locale().includes('-u-')?'-ca-islamic-umalqura':'-u-ca-islamic-umalqura'),{...o,timeZone:tz}).formatToParts(new Date()).filter((x,i,a)=>ownScript||x.type!=='era'&&!(x.type==='literal'&&(!i||a[i+1]?.type==='era'||a[i-1].type==='era')));
+  const text=a=>a.map(x=>x.value).join('').trim(),leaf=DATA.leaves[k%DATA.leaves.length],acts=M.filter(x=>x.id!=='10.17').flatMap(x=>(x.activities||[]).filter(a=>a.type==='daily_action').flatMap(a=>a.data.actions));
+  shell('today',`<header class="home"><div class="tools">${langSwitch()}<span class="grow"></span>${modeSwitch()}<a class="round" href="#prefs" aria-label="${t('settings')}">${icon('gear')}</a></div><h1>${t('greet')}</h1></header>
+  <main>${prayerCard(true)}
+  ${l?`<section><h2>${t(at?.p?'resume':done?'nextLesson':'startHere')}</h2><a class="go" href="${href(l)}">${ring(at?.of?at.p/at.of*100:0,at?.of?percent(at.p/at.of):icon(stageOf(l).ic,26))}<span class="grow"><small>${c(stageOf(l).title)}</small><b>${esc(c(l.title))}</b>${at?.p?`<small>${t('page')} ${n(at.p+1)} ${t('of')} ${n(at.of)}</small>`:''}</span><span class="round main">${icon('fwd',22)}</span></a></section>`:`<p class="note">${t('allRead')}</p>`}
+  <section><h2>${t('journey')}</h2><div class="trip"><div class="stats">${ring(done/M.length*100,percent(done/M.length))}<span><b>${n(done)}</b><small>${t('lessonsDone')}</small></span><span><b>${n(S.days.n)}</b><small>${t('learnDays')}</small></span><span><b>${n(STAGES.filter(stageDone).length)}</b><small>${t('stagesDone')}</small></span></div>
+  ${STAGES.map((g,i)=>{const L=stageLessons(g),d=L.filter(isDone).length;return`<a class="row" href="#learn-${i+1}">${stageBadge(g,i)}<span class="grow"><b>${c(g.title)}</b>${meter(d,L.length)}</span><small>${n(d)} ${t('of')} ${n(L.length)}</small></a>`}).join('')}</div></section>
+  <section><h2>${t('wird')}</h2><div class="list">${[[surah,'learn','wirdSurah'],[dhikr,'sun','wirdDhikr']].filter(([x])=>x).map(([x,i,w])=>`<a class="row" href="${href(x)}"><span class="ico">${icon(i,24)}</span><span class="grow"><small>${t(w)}</small><b>${esc(c(x.title))}</b></span>${icon('fwd',18)}</a>`).join('')}</div></section>
   ${h?`<section><h2>${t('hadithToday')}</h2><a class="hcard" href="${href(h)}">${pattern('currentColor',.05)}<p class="hd" lang="ar" dir="rtl">${esc(e.text_ar)}</p>${getLang()==='ar'?'':`<p>${esc(c(e.explanation))}</p>`}<span class="ref">${esc(refOf(e))}</span></a></section>`:''}
-  ${three.length?`<section><h2>${t('actionToday')}</h2><div class="list">${three.map(i=>`<button class="row act" data-a="${i}" aria-pressed="${a?.i===i}"><span class="tick${a?.i===i?' on':''}">${a?.i===i?icon('check',20):''}</span><span class="grow">${esc(c(acts[i]))}</span></button>`).join('')}</div></section>`:''}</main>`);
-  const tick=()=>{const x=next(S),m=Math.max(0,Math.ceil((x.at-Date.now())/6e4)),h=Math.floor(m/60);if(!$('#np'))return;$('#np').textContent=t(jumuah(x.key));$('#nt').textContent=clock(x.at,tz);$('#nc').textContent=span(h,m%60)};
-  tick();timer=setInterval(tick,15e3);
-  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;save({action:a?.i===i?null:{day:k,i}});const y=scrollY;today();scrollTo(0,y)});
+  <section><h2>${t('leaf')}</h2><div class="leaf"><div class="date"><span><b>${text(hijri({month:'long'}).filter(x=>x.type==='month'))}</b><small>${text(hijri({year:'numeric'}))}</small></span><strong>${text(hijri({day:'numeric'}).filter(x=>x.type==='day'))}</strong><span><b>${fmt({weekday:'long'}).format(now)}</b><small>${fmt({day:'numeric',month:'long',year:'numeric'}).format(now)}</small></span></div><h3>${t('leaf_'+leaf.leaf)}</h3>${ev(leaf.evidence)}<p class="idea"><small>${t('idea')}</small>${esc(c(acts[k%acts.length]))}</p></div></section></main>`);
+  countdown();
 }
+const stageDone=g=>stageLessons(g).every(isDone);
+const stageBadge=(g,i)=>stageDone(g)?`<span class="won">${badge('✓')}</span>`:badge(n(i+1));
 const span=(h,m)=>{const v=`${h?n(h)+' '+t('hr')+' '+n(m)+' '+t('mn'):n(m)+' '+t('mn')}`,l=getLang();return ['ur','bn'].includes(l)?`${v} ${t('in_')}`:`${t('in_')} ${v}`};
 const digits=x=>String(x).replace(/\d+/g,d=>n(+d));
 export const refOf=e=>e.kind==='quran'?`${c(e.surah_name)} ${n(e.surah)}:${digits(e.ayah)}`:digits(getLang()==='ar'?e.ref:c(e.ref_tr)||e.ref);
 
-function learn(){
-  shell('learn',`<header class="top"><h1>${t('yourLessons')}</h1><p>${t('learnSub')}</p></header><main class="secs">${INDEX.map((s,i)=>{const L=lessonsOf(s.id),d=L.filter(l=>S.done.includes(l.id)).length;
-    const head=`<span class="ico${i%2?' sand':''}">${icon(s.ic,26)}</span><span class="grow"><b>${c(s.title)}</b><small>${L.length?`${n(d)} ${t('of')} ${n(L.length)} ${t('lessons')}`:t('soon')}</small></span>`;
-    return L.length?`<details name="s" id="sec-${s.id}"><summary>${head}${icon('fwd',18)}</summary><div class="list">${L.map(lessonRow).join('')}</div></details>`:`<div class="sec off">${head}</div>`}).join('')}</main>`);
-  app.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)try{sessionStorage.sec=d.id}catch{}});
-  try{const o=document.getElementById(sessionStorage.sec);if(o){o.open=true;o.scrollIntoView({block:'center'})}}catch{}
+function learn(open){
+  shell('learn',`<header class="top"><h1>${t('yourLessons')}</h1><p>${t('learnSub')}</p></header><main class="secs">${STAGES.map((g,i)=>{const L=stageLessons(g),d=L.filter(isDone).length;
+    return`<details name="s" id="sec-${i+1}"><summary><span class="ico">${icon(g.ic,26)}</span><span class="grow"><b>${c(g.title)}</b><small>${n(d)} ${t('of')} ${n(L.length)} ${t('lessons')}</small>${meter(d,L.length)}</span>${icon('fwd',18)}</summary>${g.s.map(s=>`${g.s.length>1?`<h3>${c(INDEX[s-1].title)}</h3>`:''}<div class="list">${lessonsOf(s).map(lessonRow).join('')}</div>`).join('')}</details>`}).join('')}</main>`);
+  try{if(open)sessionStorage.sec='sec-'+open;const o=document.getElementById(sessionStorage.sec);if(o){o.open=true;o.scrollIntoView({block:'start'})}}catch{}
+  app.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{try{if(d.open)sessionStorage.sec=d.id;else if(sessionStorage.sec===d.id)delete sessionStorage.sec}catch{}});
 }
 
 const ALERT={sound:'bell',silent:'bellq',off:'belloff'};
 function prayer(){
-  const p=place(S),x=timesOn(S,dayIn(p.tz)),nx=next(S),L=lessonsOf(6);
-  shell('prayer',`<header class="hero short ${partOfDay()}">${mosque(partOfDay())}</header><main><div class="between"><div><h1>${t('times')}</h1><p class="muted">${new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:p.tz}).format(new Date())}</p></div><a class="pill" href="#city">${icon('pin',20)}${esc(cityName())}</a></div>
+  const p=place(S),x=timesOn(S,dayIn(p.tz)),nx=next(S),L=lessonsOf(6);x[nx.key]=nx.at;
+  shell('prayer',`<main class="first"><div class="between"><div><h1>${t('times')}</h1><p class="muted">${new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:p.tz}).format(new Date())}</p></div></div>${prayerCard()}
   <div class="times">${['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>{const on=nx.key===k&&+nx.at===+x[k],a=S.pause?'off':S.alerts[k];return k==='sunrise'?`<div class="time sub">${icon('rise',22)}<span class="grow">${t(k)}</span><span>${clock(x[k],p.tz)}</span></div>`:`<div class="time${on?' on':''}">${icon(k==='fajr'||k==='isha'?'moon':'sun')}<span class="grow">${t(jumuah(k))}${on?` <small>${t('nextPrayer')}</small>`:''}</span><b>${clock(x[k],p.tz)}</b>${available()?`<button class="bell" data-k="${k}" aria-label="${t('alert')} ${t(k)}: ${t('a_'+a)}"${S.pause?' disabled':''}>${icon(ALERT[a],22)}</button>`:''}</div>`}).join('')}</div>
   ${available()?`<p class="hint" id="al" role="status">${t('alertNote')}</p>`:''}
   ${available()&&S.sex==='women'?toggle('pause',t('pause'),t('pauseSub')):''}
@@ -85,7 +100,7 @@ function prayer(){
   ${L.length?`<h2>${c(INDEX[5].title)}</h2><div class="list">${L.map(lessonRow).join('')}</div>`:''}
   <p class="hint">${S.method==='auto'?methodName(p.method):methodName(S.method)}. ${t('mosqueNote')}</p></main>`);
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const o=['sound','silent','off'],k=b.dataset.k,v=o[(o.indexOf(S.alerts[k])+1)%3];save({alerts:{...S.alerts,[k]:v}});b.innerHTML=icon(ALERT[v],22);b.setAttribute('aria-label',`${t('alert')} ${t(k)}: ${t('a_'+v)}`);$('#al').textContent=`${t(k)}: ${t('a_'+v)}`;reschedule(true)});
-  bindToggles();
+  bindToggles();countdown();
 }
 const methodName=m=>c(METHODS[m]);
 const toggle=(k,a,b)=>`<label class="tog"><span class="grow"><b>${a}</b><small>${b}</small></span><input type="checkbox" id="t-${k}" data-t="${k}"${S[k]?' checked':''}><i></i></label>`;
@@ -94,10 +109,10 @@ const bindToggles=()=>app.querySelectorAll('[data-t]').forEach(i=>i.onchange=()=
 function city(){
   app.className='';app.innerHTML=`${bar(t('city'),'','#prayer')}<main><button class="cta soft" id="loc">${icon('pin')}${t('locate')}</button><p class="hint" id="msg" role="status"></p><input id="q" type="search" autocomplete="off" placeholder="${t('searchCity')}" aria-label="${t('searchCity')}"><div class="list" id="cl"></div></main>`;
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-  const draw=()=>{const q=fold($('#q').value.trim()),r=CITIES.filter(x=>fold(Object.values(x.name).join(' ')).includes(q));$('#cl').innerHTML=r.map(x=>`<button class="row" data-c="${x.id}"><span class="tick${S.city===x.id?' on':''}">${S.city===x.id?icon('check',20):''}</span><span class="grow">${esc(c(x.name))}</span></button>`).join('')||`<p class="note">${t('noCity')}</p>`;app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{save({city:b.dataset.c});reschedule();go('#prayer')})};
+  const draw=()=>{const q=fold($('#q').value.trim()),r=CITIES.filter(x=>fold(Object.values(x.name).join(' ')).includes(q));$('#cl').innerHTML=r.map(x=>`<button class="row" data-c="${x.id}"><span class="tick${S.city===x.id?' on':''}">${S.city===x.id?icon('check',20):''}</span><span class="grow">${esc(c(x.name))}</span></button>`).join('')||`<p class="note">${t('noCity')}</p>`;app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{save({city:b.dataset.c,cityOk:true});reschedule();go('#prayer')})};
   $('#q').oninput=draw;draw();
   $('#loc').onclick=()=>{const bad=()=>{const m=$('#msg');if(m)m.textContent=t('locFail')};if(!navigator.geolocation)return bad();
-    navigator.geolocation.getCurrentPosition(p=>{save({city:'loc',loc:{lat:p.coords.latitude,lon:p.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}});reschedule();go('#prayer')},bad,{timeout:12e3,maximumAge:6e5})};
+    navigator.geolocation.getCurrentPosition(p=>{save({city:'loc',cityOk:true,loc:{lat:p.coords.latitude,lon:p.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}});reschedule();go('#prayer')},bad,{timeout:12e3,maximumAge:6e5})};
 }
 
 let offCompass=()=>{};
@@ -144,35 +159,47 @@ function reader(parts){
   show();onVoices(show);
 }
 function lesson(l){
-  const seq=lessonsOf(+l.id.split('.')[0]),after=seq[seq.indexOf(l)+1],pages=lessonPages(l,forMe);let i=0;
+  const M=mine(),after=M[M.indexOf(l)+1],g=stageOf(l),pages=lessonPages(l,forMe);let i=S.last?.id===l.id&&!isDone(l)&&S.last.p<pages.length?S.last.p:0;
   const home=l.id.startsWith('6.')?'#prayer':l.id.startsWith('9.')?'#adhkar':'#learn';
-  const draw=()=>{hush();stop();stop=()=>{};const end=i===pages.length,p=pages[i];app.className='lesson';
+  const draw=()=>{hush();stop();stop=()=>{};const end=i===pages.length,p=pages[i];if(!end&&!isDone(l))save({last:{id:l.id,p:i,of:pages.length}});app.className='lesson';
     app.innerHTML=`${bar(esc(c(l.title)),end?'':p.sub||'',home)}<div class="prog" aria-hidden="true">${pages.map((_,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</div>
-    <main class="page">${end?`<div class="fin">${badge('✓',1)}<h2>${t('finished')}</h2><p class="muted">${t('finishedSub')}</p></div>`:p.html}</main>
+    <main class="page">${end?`<div class="fin">${badge('✓',1)}<h2>${t(stageDone(g)?'stageFin':'finished')}</h2><p>${c(g.title)}: ${n(stageLessons(g).filter(isDone).length)} ${t('of')} ${n(stageLessons(g).length)}</p>${meter(stageLessons(g).filter(isDone).length,stageLessons(g).length)}<p class="muted">${t('finishedSub')}</p></div>`:p.html}</main>
     <footer class="foot">${i?`<button class="cta soft" id="pv">${end?t('again'):t('prev')}</button>`:''}<button class="cta" id="nx">${end?(after?t('nextLesson'):t('toLessons')):i===pages.length-1?t('done'):t('next')}</button></footer>`;
     scrollTo(0,0);if(!end&&p.mount)stop=p.mount(app)||stop;
     onVoices(null);if(!end&&p.read?.length)reader(p.read);
-    $('#nx').onclick=()=>{if(end)return go(after?href(after):home);i++;if(i===pages.length&&!S.done.includes(l.id))save({done:[...S.done,l.id]});draw()};
+    $('#nx').onclick=()=>{if(end)return go(after?href(after):home);i++;studied();if(i===pages.length&&!isDone(l))save({done:[...S.done,l.id],last:{id:l.id,p:0}});draw()};
     if(i)$('#pv').onclick=()=>{i=end?0:i-1;draw()};
-    app.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const x=b.previousElementSibling.classList.toggle('clamp');b.textContent=t(x?'more':'less')})};
+  };
   draw();
 }
+// Counts the days on which something was studied, each day once. A missed day takes nothing away.
+const studied=()=>{const d=dayIn(place(S).tz),at=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();if(S.days.at!==at)save({days:{n:S.days.n+1,at}})};
 
 function route(){
   clearInterval(timer);hush();stop();stop=()=>{};offCompass();offCompass=()=>{};
   if(!S.sex||!S.lang)return welcome();
   const h=location.hash.slice(1),m=h.match(/^lesson-(\d+)-(\d+)$/),l=m&&byId[m[1]+'.'+m[2]];
   scrollTo(0,0);
-  if(l&&forMe(l))lesson(l);else({today,learn,prayer,city,qibla:qiblaView,adhkar,prefs:settings,settings}[h]||today)();
+  const g=h.match(/^learn-(\d)$/);
+  if(l&&forMe(l))lesson(l);else if(g)learn(+g[1]);else({today,learn,prayer,city,qibla:qiblaView,adhkar,prefs:settings,settings}[h]||today)();
 }
 await load();
 // A language that is no longer offered opens in English.
 if(S.lang&&!LANGS[S.lang])save({lang:'en'});
 setLang(S.lang||(navigator.language||'ar').slice(0,2));size();theme();
 DATA=await(await fetch('data/content.json')).json();
+// "What to learn first" opens the first section.
+DATA.sections[0].lessons.sort((a,b)=>(b.id==='1.4')-(a.id==='1.4'));
 DATA.sections.forEach(s=>s.lessons.forEach(l=>byId[l.id]=l));
 setGlossary(DATA.glossary);setTitles(Object.fromEntries(Object.values(byId).map(l=>[l.id,{...l.title,who:l.audience==="all"?"":l.audience}])));setLetters(DATA.sections.find(s=>s.section===7)?.lessons.flatMap(l=>l.items)||[]);
-document.addEventListener('click',e=>{if(e.target.closest('.mode')){save({theme:S.theme==='dark'?'light':'dark'});theme();return}const b=e.target.closest('[data-gl]');if(b)showTerm(+b.dataset.gl)});
+document.addEventListener('click',e=>{if(e.target.closest('.mode')){save({theme:S.theme==='dark'?'light':'dark'});theme();return}
+  const q=e.target.closest('[data-lang]');if(q){save({lang:q.dataset.lang});setLang(S.lang);reschedule();keepPlace(route);$(`[data-lang=${S.lang}]`)?.focus();return}
+  const m=e.target.closest('[data-more]');if(m){const x=m.previousElementSibling.classList.toggle('clamp');m.textContent=t(x?'more':'less');return}
+  const b=e.target.closest('[data-gl]');if(b)showTerm(+b.dataset.gl)});
+// Another tab changed something: take it over, but leave a lesson being read as it is.
+addEventListener('storage',async()=>{await load();size();theme();if(S.lang)setLang(S.lang);if(!location.hash.startsWith('#lesson'))keepPlace(route)});
+// Asks the browser not to clear the progress when space runs short. Firefox would show a question, so it is left out there.
+if(!/firefox/i.test(navigator.userAgent))navigator.storage?.persist?.().catch(()=>{});
 addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reschedule()});
 route();reschedule();
 // Lets the site open again without a connection.
