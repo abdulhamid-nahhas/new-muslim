@@ -87,14 +87,22 @@ export function today() {
     )
     .join('')}</div></section>
   ${h ? `<section><h2>${t('hadithToday')}</h2><a class="hcard" href="${href(h)}">${pattern('currentColor', 0.05)}<p class="hd" lang="ar" dir="rtl">${esc(e.text_ar)}</p>${getLang() === 'ar' ? '' : `<p>${esc(c(e.explanation))}</p>`}<span class="ref">${esc(refOf(e))}</span></a></section>` : ''}
-  <section><h2>${t('leaf')}</h2><div class="days" role="group" aria-label="${t('leaf')}">${['today', 'day1', 'day2', 'day3'].map((d, b) => `<button data-day="${b}" aria-pressed="${!b}">${t(d)}</button>`).join('')}</div><div class="leaf" id="leaf" aria-live="polite">${page(0)}</div></section></main>`,
+  <section><h2>${t('leaf')}</h2><div class="turn"><button class="round" id="older" aria-label="${t('older')}">${icon('back', 22)}</button><b id="when" aria-live="polite"></b><button class="round" id="newer" aria-label="${t('newer')}">${icon('fwd', 22)}</button></div><div class="leaf" id="leaf"></div></section></main>`,
   );
-  app.querySelectorAll('[data-day]').forEach(
-    q =>
-      (q.onclick = () => {
-        $('#leaf').innerHTML = page(+q.dataset.day);
-        app.querySelectorAll('[data-day]').forEach(x => x.setAttribute('aria-pressed', x === q));
-      }),
-  );
+  // One arrow goes back a leaf, the other forward as far as today's. Going back ends where the leaves would repeat.
+  let back = 0;
+  const turn = by => {
+    back += by;
+    $('#leaf').innerHTML = page(back);
+    $('#when').textContent =
+      back < 3 ? t(['today', 'day1', 'day2'][back]) : t(back < 11 ? 'daysAgo' : 'daysAgoMany').replace('#', n(back));
+    $('#older').disabled = back === D.leaves.length - 1;
+    $('#newer').disabled = !back;
+    // A disabled button drops the keyboard focus, so it moves to the arrow still in use.
+    if (by && document.activeElement === document.body) $(back ? '#newer' : '#older').focus({ preventScroll: true });
+  };
+  $('#older').onclick = () => turn(1);
+  $('#newer').onclick = () => turn(-1);
+  turn(0);
   countdown();
 }

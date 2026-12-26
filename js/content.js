@@ -79,6 +79,8 @@ export async function loadContent(lang) {
   d.leaves.forEach(x => (x.evidence = d.evidence[x.evidence]));
   // "What to learn first" opens the first section.
   d.sections[0].lessons.sort((a, b) => (b.id === '1.4') - (a.id === '1.4'));
+  // Al-Fatihah, then the short surahs from An-Nas back to Quraysh, the order in which they are usually learnt.
+  d.sections.find(s => s.section === 8).lessons.sort((a, b) => (b.surah === 1) - (a.surah === 1) || b.surah - a.surah);
   D = d;
   byId = Object.fromEntries(d.sections.flatMap(s => s.lessons).map(l => [l.id, l]));
   loaded = lang;
@@ -91,13 +93,16 @@ export const mine = () => STAGES.flatMap(stageLessons);
 export const stageOf = l => STAGES.find(g => g.s.includes(+l.id.split('.')[0]));
 export const isDone = l => S.done.includes(l.id);
 export const stageDone = g => stageLessons(g).every(isDone);
-// Where to go on: the page left open, or else the first lesson not done, looking onward from the last one first.
+// Where to go on: the page left open, or else the first lesson not done, looking in
+// the section of the last one first (whatever order it was learnt in), and then onward from it.
 export const resume = () => {
   const M = mine(),
     l = S.last && byId[S.last.id],
     i = M.indexOf(l);
   if (i >= 0 && !isDone(l)) return l;
-  return [...M.slice(i + 1), ...M].find(x => !isDone(x));
+  const rest = M.slice(i + 1),
+    near = l ? lessonsOf(+l.id.split('.')[0]) : [];
+  return [...rest.filter(x => near.includes(x)), ...near, ...rest, ...M].find(x => !isDone(x));
 };
 export const href = l => '#lesson-' + l.id.replace('.', '-');
 const digits = x => String(x).replace(/\d+/g, d => n(+d));
