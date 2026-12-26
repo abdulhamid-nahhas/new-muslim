@@ -1,14 +1,18 @@
-/* All colours, fonts and spacing live here, so a new theme is a change to this file only. */
+/* All colours, shadows, fonts and spacing live here, so a new theme is mostly a change to this file.
+   Soft raised theme: everything is the colour of the page. A raised thing (--up, --up-s) can be pressed or read,
+   a sunken one (--in, --in-s) is a track, a picture frame or the chosen option. Orange marks what is active. */
 :root{
-  color-scheme:light dark;
-  --primary:light-dark(#1F6B68,#2B7F7A); --primary-deep:light-dark(#154E4C,#0F3D3C); --mid:#3F8A85;
-  --accent-ink:light-dark(#1F6B68,#8FD0C8);
-  --bg:light-dark(#F6FAF9,#0E2224); --card:light-dark(#FFFFFF,#173134); --ink:light-dark(#17383A,#E8F2F0); --muted:light-dark(#4F6668,#A5BDBC);
-  --calm:light-dark(#DCECE9,#1D3F40); --sand:light-dark(#F3E8D2,#3A3322); --gold:light-dark(#7A5716,#E3C98C); --gold-line:#D3BE8E;
-  --line:light-dark(#DBE7E5,#28474A); --track:light-dark(#CFDFDC,#2B4B4D);
+  color-scheme:light;
+  --bg:light-dark(#E6E5E1,#1E1F23); --card:var(--bg); --calm:var(--bg); --sand:var(--bg);
+  --ink:light-dark(#25262A,#F1F1EF); --muted:light-dark(#595A60,#ACADB2);
+  --primary:light-dark(#E8613A,#F0693F); --on:light-dark(#1D1008,#1D1E22); --accent-ink:light-dark(#9C3511,#FF9A75); --gold:var(--accent-ink);
+  --gold-line:light-dark(#B9552F,#F0906C); --line:light-dark(#CFCDC6,#34363C); --track:light-dark(#D2D0C9,#33353B); --mid:light-dark(#C4532F,#C9562F);
+  --ok:light-dark(#1F6B45,#7FD3A4); --knob:light-dark(#F7F6F3,#4A4C54);
+  --hi:light-dark(#FFFFFF,#2C2E34); --lo:light-dark(#C3C1BA,#0E0F11);
+  --up:-7px -7px 16px var(--hi),8px 8px 18px var(--lo); --up-s:-4px -4px 9px var(--hi),4px 4px 10px var(--lo);
+  --in:inset -3px -3px 7px var(--hi),inset 4px 4px 8px var(--lo); --in-s:inset -2px -2px 4px var(--hi),inset 2px 2px 5px var(--lo);
   --ui:-apple-system,system-ui,Roboto,'Noto Sans Arabic',sans-serif; --hadith:var(--ui); --quran:'Amiri Quran',serif;
-  --lh:1.7; --gut:20px; --r:18px; --r-lg:24px;
+  --lh:1.7; --gut:20px; --r:20px; --r-lg:24px;
 }
-:root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 :root:lang(ur){--lh:1.9}

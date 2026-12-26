@@ -25,6 +25,9 @@ const partOfDay=()=>{const p=place(S),now=new Date(),x=timesOn(S,dayIn(p.tz)),h=
 const cityName=()=>{const p=place(S);return p.name?c(p.name):t('myLoc')};
 const jumuah=k=>k==='dhuhr'&&S.sex==='men'&&dayIn(place(S).tz).getDay()===5?'jumuah':k;
 
+const modeSwitch=()=>`<button class="mode" role="switch" aria-checked="${S.theme==='dark'}" aria-label="${t('nightMode')}">${icon('sun',18)}${icon('moon',18)}</button>`;
+// Day is the default; the choice is kept on the device.
+const theme=()=>{const dark=S.theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#1E1F23':'#E6E5E1';document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-checked',dark))};
 const lessonRow=l=>`<a class="row" href="${href(l)}"><span class="tick${S.done.includes(l.id)?' on':''}">${S.done.includes(l.id)?icon('check',20):''}</span><span class="grow">${esc(c(l.title))}</span>${icon('fwd',18)}</a>`;
 const shell=(tab,html)=>{app.className='tabbed';app.innerHTML=`${html}<nav class="tabs" aria-label="${t('app')}">${[['today','today'],['learn','learn'],['prayer','clock'],['adhkar','sun']].map(([k,i])=>`<a href="#${k}"${k===tab?' aria-current="page"':''}>${icon(i,25)}<span>${t(k)}</span></a>`).join('')}</nav>`};
 
@@ -34,7 +37,7 @@ function welcome(){
   let lang=getLang(),sex=S.sex;
   const draw=()=>{app.className='welcome';app.innerHTML=`${mosque('dawn')}<main><h1>${t('welcome')}</h1><p class="muted">${t('welcomeSub')}</p>
     <div class="chips" role="group" aria-label="${t('language')}">${Object.entries(LANGS).map(([k,v])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===lang}">${v}</button>`).join('')}</div>
-    <h2>${t('choose')}</h2><div class="pick">${[['men','man','<path d="M60 58c-24 0-34 8-36 22h72c-2-14-12-22-36-22z" fill="#1F6B68"/><path d="M53 50h14v14H53z" fill="#C99B73"/><ellipse cx="60" cy="37" rx="14" ry="17" fill="#C99B73"/><path d="M45 32c0-22 30-22 30 0z" fill="#E4D3AE"/>'],['women','woman','<path d="M60 12c-17 0-23 13-23 28 0 13-12 20-14 40h74c-2-20-14-27-14-40 0-15-6-28-23-28z" fill="#1F6B68"/><ellipse cx="60" cy="38" rx="12" ry="15" fill="#C99B73"/>']].map(([k,l,p])=>`<button data-s="${k}" aria-pressed="${k===sex}"><svg width="72" height="66" viewBox="22 8 76 72" aria-hidden="true">${p}</svg>${t(l)}</button>`).join('')}</div>
+    <h2>${t('choose')}</h2><div class="pick">${[['men','man','<path d="M60 58c-24 0-34 8-36 22h72c-2-14-12-22-36-22z" fill="var(--muted)"/><path d="M53 50h14v14H53z" fill="#C99B73"/><ellipse cx="60" cy="37" rx="14" ry="17" fill="#C99B73"/><path d="M45 32c0-22 30-22 30 0z" fill="#E4D3AE"/>'],['women','woman','<path d="M60 12c-17 0-23 13-23 28 0 13-12 20-14 40h74c-2-20-14-27-14-40 0-15-6-28-23-28z" fill="var(--muted)"/><ellipse cx="60" cy="38" rx="12" ry="15" fill="#C99B73"/>']].map(([k,l,p])=>`<button data-s="${k}" aria-pressed="${k===sex}"><svg width="72" height="66" viewBox="22 8 76 72" aria-hidden="true">${p}</svg>${t(l)}</button>`).join('')}</div>
     <button class="cta" id="go"${sex?'':' disabled'}>${t('start')}</button></main>`;
     app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLang(lang=b.dataset.l);draw()});
     app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sex=b.dataset.s;draw()});
@@ -49,11 +52,11 @@ function today(){
   // Only Arabic and Urdu have a natural short name for the Hijri era; elsewhere the month name says enough.
   const ownScript=['ar','ur'].includes(getLang());
   const P=path(),greg=new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date()),hij=new Intl.DateTimeFormat(locale()+(locale().includes('-u-')?'-ca-islamic-umalqura':'-u-ca-islamic-umalqura'),{day:'numeric',month:'long',year:'numeric',timeZone:tz}).formatToParts(new Date()).filter((x,i,a)=>ownScript||x.type!=='era'&&!(x.type==='literal'&&(!i||a[i+1]?.type==='era'||a[i-1].type==='era'))).map(x=>x.value).join('').trim();
-  shell('today',`<header class="hero ${partOfDay()}">${mosque(partOfDay(),1)}<div class="hero-t"><div><h1>${t('greet')}</h1><p><bdi>${greg}</bdi> · <bdi>${hij}</bdi></p></div><a class="round" href="#prefs" aria-label="${t('settings')}">${icon('gear')}</a></div></header>
-  <main class="lift"><a class="next" href="#prayer"><span><small>${t('nextPrayer')} · ${esc(cityName())}</small><b id="np"></b></span><span class="end"><b id="nt"></b><small id="nc"></small></span></a>
+  shell('today',`<header class="hero ${partOfDay()}">${mosque(partOfDay(),1)}<div class="hero-t"><div><h1>${t('greet')}</h1><p><bdi>${greg}</bdi> · <bdi>${hij}</bdi></p></div><div class="hero-b">${modeSwitch()}<a class="round" href="#prefs" aria-label="${t('settings')}">${icon('gear')}</a></div></div></header>
+  <main><a class="next" href="#prayer"><span><small>${t('nextPrayer')} · ${esc(cityName())}</small><b id="np"></b></span><span class="end"><b id="nt"></b><small id="nc"></small></span></a>
   ${l?`<section><h2>${t('nextStep')}</h2><a class="step" href="${href(l)}">${lessonArt(l)}<span class="step-t"><b>${esc(c(l.title))}</b><span class="muted">${esc(c(l.summary))}</span></span></a></section>`:`<p class="note">${t('allRead')}</p>`}
   <section><h2>${t('firstPath')}</h2><div class="trail">${P.map((x,i)=>`<a href="${href(x)}"${S.done.includes(x.id)?' class="on"':''}>${badge(S.done.includes(x.id)?'✓':n(i+1))}<span>${esc(c(x.title))}</span></a>`).join('')}</div></section>
-  ${h?`<section><h2>${t('hadithToday')}</h2><a class="hcard" href="${href(h)}">${pattern('#1F6B68',.06)}<p class="hd" lang="ar" dir="rtl">${esc(e.text_ar)}</p>${getLang()==='ar'?'':`<p>${esc(c(e.explanation))}</p>`}<span class="ref">${esc(refOf(e))}</span></a></section>`:''}
+  ${h?`<section><h2>${t('hadithToday')}</h2><a class="hcard" href="${href(h)}">${pattern('currentColor',.05)}<p class="hd" lang="ar" dir="rtl">${esc(e.text_ar)}</p>${getLang()==='ar'?'':`<p>${esc(c(e.explanation))}</p>`}<span class="ref">${esc(refOf(e))}</span></a></section>`:''}
   ${three.length?`<section><h2>${t('actionToday')}</h2><div class="list">${three.map(i=>`<button class="row act" data-a="${i}" aria-pressed="${a?.i===i}"><span class="tick${a?.i===i?' on':''}">${a?.i===i?icon('check',20):''}</span><span class="grow">${esc(c(acts[i]))}</span></button>`).join('')}</div></section>`:''}</main>`);
   const tick=()=>{const x=next(S),m=Math.max(0,Math.ceil((x.at-Date.now())/6e4)),h=Math.floor(m/60);if(!$('#np'))return;$('#np').textContent=t(jumuah(x.key));$('#nt').textContent=clock(x.at,tz);$('#nc').textContent=span(h,m%60)};
   tick();timer=setInterval(tick,15e3);
@@ -64,7 +67,7 @@ const digits=x=>String(x).replace(/\d+/g,d=>n(+d));
 export const refOf=e=>e.kind==='quran'?`${c(e.surah_name)} ${n(e.surah)}:${digits(e.ayah)}`:digits(getLang()==='ar'?e.ref:c(e.ref_tr)||e.ref);
 
 function learn(){
-  shell('learn',`<header class="top">${pattern()}<h1>${t('yourLessons')}</h1><p>${t('learnSub')}</p></header><main class="secs">${INDEX.map((s,i)=>{const L=lessonsOf(s.id),d=L.filter(l=>S.done.includes(l.id)).length;
+  shell('learn',`<header class="top"><h1>${t('yourLessons')}</h1><p>${t('learnSub')}</p></header><main class="secs">${INDEX.map((s,i)=>{const L=lessonsOf(s.id),d=L.filter(l=>S.done.includes(l.id)).length;
     const head=`<span class="ico${i%2?' sand':''}">${icon(s.ic,26)}</span><span class="grow"><b>${c(s.title)}</b><small>${L.length?`${n(d)} ${t('of')} ${n(L.length)} ${t('lessons')}`:t('soon')}</small></span>`;
     return L.length?`<details name="s" id="sec-${s.id}"><summary>${head}${icon('fwd',18)}</summary><div class="list">${L.map(lessonRow).join('')}</div></details>`:`<div class="sec off">${head}</div>`}).join('')}</main>`);
   app.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)try{sessionStorage.sec=d.id}catch{}});
@@ -74,7 +77,7 @@ function learn(){
 const ALERT={sound:'bell',silent:'bellq',off:'belloff'};
 function prayer(){
   const p=place(S),x=timesOn(S,dayIn(p.tz)),nx=next(S),L=lessonsOf(6);
-  shell('prayer',`<header class="hero short ${partOfDay()}">${mosque(partOfDay())}</header><main class="lift"><div class="between"><div><h1>${t('times')}</h1><p class="muted">${new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:p.tz}).format(new Date())}</p></div><a class="pill" href="#city">${icon('pin',20)}${esc(cityName())}</a></div>
+  shell('prayer',`<header class="hero short ${partOfDay()}">${mosque(partOfDay())}</header><main><div class="between"><div><h1>${t('times')}</h1><p class="muted">${new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:p.tz}).format(new Date())}</p></div><a class="pill" href="#city">${icon('pin',20)}${esc(cityName())}</a></div>
   <div class="times">${['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>{const on=nx.key===k&&+nx.at===+x[k],a=S.pause?'off':S.alerts[k];return k==='sunrise'?`<div class="time sub">${icon('rise',22)}<span class="grow">${t(k)}</span><span>${clock(x[k],p.tz)}</span></div>`:`<div class="time${on?' on':''}">${icon(k==='fajr'||k==='isha'?'moon':'sun')}<span class="grow">${t(jumuah(k))}${on?` <small>${t('nextPrayer')}</small>`:''}</span><b>${clock(x[k],p.tz)}</b>${available()?`<button class="bell" data-k="${k}" aria-label="${t('alert')} ${t(k)}: ${t('a_'+a)}"${S.pause?' disabled':''}>${icon(ALERT[a],22)}</button>`:''}</div>`}).join('')}</div>
   ${available()?`<p class="hint" id="al" role="status">${t('alertNote')}</p>`:''}
   ${available()&&S.sex==='women'?toggle('pause',t('pause'),t('pauseSub')):''}
@@ -100,7 +103,7 @@ function city(){
 let offCompass=()=>{};
 function qiblaView(){
   const q=qibla(S);app.className='';
-  app.innerHTML=`${bar(t('qibla'),esc(cityName()),'#prayer')}<main class="center"><div class="dial" id="dial"><svg viewBox="0 0 300 300" role="img" aria-label="${t('qibla')} ${Math.round(q)}°">${star(150,150,146,'var(--calm)')}<circle cx="150" cy="150" r="104" fill="var(--card)"/>${[...Array(24)].map((_,i)=>`<path d="M150 52v${i%6?7:13}" stroke="var(--gold-line)" stroke-width="2.500" transform="rotate(${i*15} 150 150)"/>`).join('')}<text x="150" y="86" text-anchor="middle" fill="var(--muted)" font-size="17">${t('north')}</text><g transform="rotate(${q} 150 150)"><path d="M150 150V84" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><path d="M132 34l18-9 18 9v26l-18 9-18-9z" fill="#17201F"/><path d="M132 41l18 8 18-8v5l-18 8-18-8z" fill="#C9A85C"/></g><circle cx="150" cy="150" r="9" fill="var(--primary)"/></svg></div><p class="deg">${n(Math.round(q))}°</p><p class="muted">${t('qiblaDeg')}</p><button class="cta" id="cmp">${t('qiblaOn')}</button><p class="hint" id="qm" role="status">${S.city==='makkah'?t('qiblaMakkah'):''}</p></main>`;
+  app.innerHTML=`${bar(t('qibla'),esc(cityName()),'#prayer')}<main class="center"><div class="dial" id="dial"><svg viewBox="0 0 300 300" role="img" aria-label="${t('qibla')} ${Math.round(q)}°">${star(150,150,146,'var(--calm)')}<circle cx="150" cy="150" r="104" fill="var(--card)"/>${[...Array(24)].map((_,i)=>`<path d="M150 52v${i%6?7:13}" stroke="var(--gold-line)" stroke-width="2.500" transform="rotate(${i*15} 150 150)"/>`).join('')}<text x="150" y="86" text-anchor="middle" fill="var(--muted)" font-size="17">${t('north')}</text><g transform="rotate(${q} 150 150)"><path d="M150 150V84" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><path d="M132 34l18-9 18 9v26l-18 9-18-9z" fill="#17201F" stroke="var(--muted)"/><path d="M132 41l18 8 18-8v5l-18 8-18-8z" fill="#C9A85C"/></g><circle cx="150" cy="150" r="9" fill="var(--primary)"/></svg></div><p class="deg">${n(Math.round(q))}°</p><p class="muted">${t('qiblaDeg')}</p><button class="cta" id="cmp">${t('qiblaOn')}</button><p class="hint" id="qm" role="status">${S.city==='makkah'?t('qiblaMakkah'):''}</p></main>`;
   $('#cmp').onclick=async()=>{const m=$('#qm'),no=()=>{m.textContent=t('qiblaNo')};
     try{if(window.DeviceOrientationEvent?.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')return no()}catch{return no()}
     let seen=false,was=false;const ev='ondeviceorientationabsolute'in window?'deviceorientationabsolute':'deviceorientation';
@@ -110,12 +113,12 @@ function qiblaView(){
 
 function adhkar(){
   const L=[...lessonsOf(9),byId['6.9']].filter(Boolean),X=L.length?L:mine().filter(l=>l.id==='10.17');
-  shell('adhkar',`<header class="top">${pattern()}<h1>${t('adhkar')}</h1></header><main>${L.length?'':`<p class="note">${t('adhkarSoon')}</p><h2>${t('meanwhile')}</h2>`}<div class="list">${X.map(lessonRow).join('')}</div></main>`);
+  shell('adhkar',`<header class="top"><h1>${t('adhkar')}</h1></header><main>${L.length?'':`<p class="note">${t('adhkarSoon')}</p><h2>${t('meanwhile')}</h2>`}<div class="list">${X.map(lessonRow).join('')}</div></main>`);
 }
 
 function settings(){
   const seg=(k,o)=>`<div class="chips" role="group">${o.map(([v,l])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${l}</button>`).join('')}</div>`;
-  app.className='';app.innerHTML=`${bar(t('settings'),'','#today')}<main class="set"><h2>${t('language')}</h2>${seg('lang',Object.entries(LANGS))}<h2>${t('path')}</h2>${seg('sex',[['men',t('man')],['women',t('woman')]])}<h2>${t('textSize')}</h2>${seg('size',[[.9,'<span style="font-size:14px">ا A</span>'],[1,'<span style="font-size:17px">ا A</span>'],[1.15,'<span style="font-size:21px">ا A</span>']])}
+  app.className='';app.innerHTML=`${bar(t('settings'),'','#today')}<main class="set"><h2>${t('language')}</h2>${seg('lang',Object.entries(LANGS))}<h2>${t('look')}</h2><div class="tog"><b class="grow">${t('nightMode')}</b>${modeSwitch()}</div><h2>${t('path')}</h2>${seg('sex',[['men',t('man')],['women',t('woman')]])}<h2>${t('textSize')}</h2>${seg('size',[[.9,'<span style="font-size:14px">ا A</span>'],[1,'<span style="font-size:17px">ا A</span>'],[1.15,'<span style="font-size:21px">ا A</span>']])}
   ${available()?`<h2>${t('reminders')}</h2>${seg('pre',[[0,t('none')],...[5,10,15].map(x=>[x,`${n(x)} ${t('min')}`])])}<p class="hint">${t('pre')}</p>${toggle('neutral',t('neutral'),t('neutralSub'))}`:''}
   <h2>${t('muezzin')}</h2><div class="list">${DATA.adhans.filter(a=>a.full).map(a=>`<div class="row">${available()?`<button class="row" data-mz="${a.id}"><span class="tick${S.muezzin===a.id?' on':''}">${S.muezzin===a.id?icon('check',20):''}</span><span class="grow">${esc(c(a.name))}</span></button>`:`<span class="grow">${esc(c(a.name))}</span>`}<button class="round" data-ad="${a.full}" aria-label="${t('play')} ${esc(c(a.name))}">${icon('sound',22)}</button>${a.fajr_full?`<button class="pill" data-ad="${a.fajr_full}">${t('fajr')}</button>`:''}</div>`).join('')}</div>
   <h2>${t('method')}</h2><select id="method">${[['auto',`${t('city')}: ${methodName(place(S).method)}`],...Object.keys(METHODS).map(k=>[k,methodName(k)])].map(([k,l])=>`<option value="${k}"${S.method===k?' selected':''}>${esc(l)}</option>`).join('')}</select><h2>${t('asrM')}</h2>${seg('asr',[['standard',t('asr1')],['hanafi',t('asr2')]])}
@@ -165,11 +168,11 @@ function route(){
 await load();
 // A language that is no longer offered opens in English.
 if(S.lang&&!LANGS[S.lang])save({lang:'en'});
-setLang(S.lang||(navigator.language||'ar').slice(0,2));size();
+setLang(S.lang||(navigator.language||'ar').slice(0,2));size();theme();
 DATA=await(await fetch('data/content.json')).json();
 DATA.sections.forEach(s=>s.lessons.forEach(l=>byId[l.id]=l));
 setGlossary(DATA.glossary);setTitles(Object.fromEntries(Object.values(byId).map(l=>[l.id,{...l.title,who:l.audience==="all"?"":l.audience}])));setLetters(DATA.sections.find(s=>s.section===7)?.lessons.flatMap(l=>l.items)||[]);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(b)showTerm(+b.dataset.gl)});
+document.addEventListener('click',e=>{if(e.target.closest('.mode')){save({theme:S.theme==='dark'?'light':'dark'});theme();return}const b=e.target.closest('[data-gl]');if(b)showTerm(+b.dataset.gl)});
 addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reschedule()});
 route();reschedule();
 // Lets the site open again without a connection.
